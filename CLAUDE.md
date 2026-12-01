@@ -68,7 +68,7 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Link a photo to every color variant, or picking that color will not change the photo. 29 colors still have no photo (Nov 2026).
 - Tag `white-bg` turns a cream photo background white with a CSS filter (used on Animal Patched Cap). It does not edit the photo and does not work on real backgrounds such as wood.
 - Social: @walangproblemabrand on Instagram and Facebook.
-- 129 URL redirects from the old WooCommerce paths are in place. Don't change page, product or collection handles without adding a redirect.
+- 346 URL redirects from the old WooCommerce paths are in place: products, categories, pages and posts, plus product tags, blog tags, colors, sizes, authors and portfolio pages (Dec 2026). Don't change page, product or collection handles without adding a redirect.
 
 ## Working rules
 - Never ask for, write or commit passwords, API keys or tokens.
