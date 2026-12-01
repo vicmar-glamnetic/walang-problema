@@ -1277,3 +1277,11 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
   .wp-wide__photo img,.wp-wide .wp-hero__kicker,.wp-wide .wp-hero__title,.wp-wide .wp-hero__text,.wp-wide .wp-hero__btns,.wp-news__sun,.wp-trio__sun,.wp-island__sun,.wp-strip__item.is-in .wp-strip__icon{animation:none}
   .wp-rv{opacity:1;translate:none;transition:none}
 }
+
+/* ===== Newsletter: land with the heading in view after signing up, and a clearer message ===== */
+.wp-news__form{scroll-margin-top:250px}
+.wp-news .wp-news__msg,.wp-news--island .wp-news__msg{flex:0 1 auto;display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 20px;border-radius:999px;background:#0E4D4F;color:#F4EBDD;font:600 16px/1.3 Inter,sans-serif;box-shadow:0 8px 20px rgba(27,36,33,.15)}
+.wp-news .wp-news__msg[role="status"]::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:#F7C873 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230E4D4F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.wp-news .wp-news__msg[role="alert"]{background:#C2522B;color:#fff}
+.wp-news:not(.wp-news--island) .wp-news__msg{flex:1 1 100%}
+@media(max-width:640px){.wp-news__form{scroll-margin-top:200px}.wp-news .wp-news__msg,.wp-news--island .wp-news__msg{font-size:15px;padding:11px 16px}}
