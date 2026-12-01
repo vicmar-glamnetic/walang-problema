@@ -82,7 +82,8 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Payment providers, Square sync app, photos for 20 drafts, 4 product reviews, missing blog images: all waiting on Laura.
 - 9 of 10 blog posts have no featured image.
 - Waiting on Laura: photos for 29 colors, a clean group photo without the round logo for the hero, an OK on "The Horny" cap on the homepage, and consent for the people in the social photos.
-- Not yet checked on the storefront by Claude (password protected): cart drawer with real products, search suggestions, newsletter sign-up.
-- Delete the test copy of `sections/wp-search.liquid` from the unpublished "Development" theme (the live theme needs its own).
+- Checked on the storefront by Claude (Dec 2026): cart drawer with real products (desktop and mobile), search suggestions and results page, newsletter sign-up (creates a customer tagged `newsletter`). Checkout opens but cannot take payment until providers are set up.
+- The only inventory location, "Shop location", has no address. Fill it in (needed for the Square sync and shipping); Laura to confirm the street address.
+- Before cutover: verify the domain in Google Search Console, submit `/sitemap.xml`, and watch the coverage report for 404s.
 - Contact page shows hello@walangproblema.com; confirm the domain email works after the DNS switch or change to the Gmail address.
 - Cutover: paid plan, freeze Woo, import past orders and new customers, DNS switch, test redirects, test order.
