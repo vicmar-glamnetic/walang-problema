@@ -18,6 +18,7 @@
     {{ article.content }}
     <p class="wp-article__back"><a href="{{ blog.url }}" class="wp-btn wp-btn--ghost">{{ section.settings.back_label | escape }}</a></p>
   </div>
+  <script type="application/ld+json">{{ article | structured_data }}</script>
 </section>
 {% schema %}
 {

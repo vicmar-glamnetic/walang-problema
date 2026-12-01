@@ -106,6 +106,7 @@
     {"currency": {{ cart.currency.iso_code | json }}, "addLabel": "Add to cart", "soldOutLabel": "Sold out", "unavailableLabel": "Unavailable",
      "variants": [{% for v in product.variants %}{"id": {{ v.id }}, "price": {{ v.price }}, "compare_at_price": {{ v.compare_at_price | default: 0 }}, "available": {{ v.available }}, "options": {{ v.options | json }}, "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 1200 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
   </script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
 </section>
 {% schema %}
 {

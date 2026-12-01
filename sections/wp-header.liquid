@@ -64,6 +64,33 @@
     </div>
   {%- endif -%}
 </header>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | json }},
+        {%- if section.settings.logo != blank %}
+        "logo": {{ section.settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
+        {%- endif %}
+        "sameAs": ["https://www.instagram.com/walangproblemabrand/", "https://www.facebook.com/walangproblemabrand"]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | json }},
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }},
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  </script>
+{%- endif -%}
 {% schema %}
 {
   "name": "WP Header",
