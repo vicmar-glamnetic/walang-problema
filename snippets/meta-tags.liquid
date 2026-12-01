@@ -71,6 +71,28 @@
     property="og:image:height"
     content="{{ page_image.height }}"
   >
+{%- else -%}
+  {%- comment -%} Walang Problema: pages without their own image share the home hero photo, cropped to 1200x628. {%- endcomment -%}
+  {%- assign wp_share = images['Artboard-1-copy-4.jpg'] -%}
+  {%- if wp_share != blank -%}
+    {%- assign wp_share_url = wp_share | image_url: width: 1200, height: 628, crop: 'center' -%}
+    <meta
+      property="og:image"
+      content="http:{{ wp_share_url }}"
+    >
+    <meta
+      property="og:image:secure_url"
+      content="https:{{ wp_share_url }}"
+    >
+    <meta
+      property="og:image:width"
+      content="1200"
+    >
+    <meta
+      property="og:image:height"
+      content="628"
+    >
+  {%- endif -%}
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
