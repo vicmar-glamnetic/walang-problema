@@ -1294,3 +1294,8 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-link__chev{flex:none;width:1em;height:1em;transition:transform .25s ease}
 .wp-link--chev:hover .wp-link__chev,.wp-link--chev:focus-visible .wp-link__chev{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.wp-link__chev{transition:none}}
+
+/* ===== "Choose options" card links: logo chevron instead of the wave (Add to cart keeps the wave) ===== */
+:is(.wp-coll,.wp-best,.wp-rel) a.wp-card__btn::after{width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 3 C9.8 7.2 13.2 10.2 17.5 12 C13.2 13.8 9.8 16.8 6.5 21' fill='none' stroke='%232A8C8C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/14px 14px;transition:transform .25s ease}
+:is(.wp-coll,.wp-best,.wp-rel) a.wp-card__btn:not([disabled]):is(:hover,:focus-visible)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 3 C9.8 7.2 13.2 10.2 17.5 12 C13.2 13.8 9.8 16.8 6.5 21' fill='none' stroke='%23F7C873' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){:is(.wp-coll,.wp-best,.wp-rel) a.wp-card__btn::after{transition:none}}
