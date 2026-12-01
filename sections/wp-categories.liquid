@@ -8,7 +8,7 @@
       <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="wp-cat{% if block.settings.image != blank %} wp-cat--photo{% endif %}" {% unless section.settings.layout == 'mosaic' %}style="background: {{ block.settings.bg }}; color: {{ block.settings.fg }}"{% endunless %} {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <span class="wp-cat__photo">{{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 700, 1200', sizes: '(min-width: 900px) 600px, 50vw', alt: '' }}</span>
-          <span class="wp-cat__name">{{ block.settings.title | escape }} <span aria-hidden="true">&rarr;</span></span>
+          <span class="wp-cat__name">{{ block.settings.title | escape }} <svg class="wp-cat__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3 C9.8 7.2 13.2 10.2 17.5 12 C13.2 13.8 9.8 16.8 6.5 21" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         {%- else -%}
           {% render 'wp-icon', name: block.settings.icon %}
           <span class="wp-cat__name">{{ block.settings.title | escape }}</span>

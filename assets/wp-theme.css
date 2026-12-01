@@ -1285,3 +1285,8 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-news .wp-news__msg[role="alert"]{background:#C2522B;color:#fff}
 .wp-news:not(.wp-news--island) .wp-news__msg{flex:1 1 100%}
 @media(max-width:640px){.wp-news__form{scroll-margin-top:200px}.wp-news .wp-news__msg,.wp-news--island .wp-news__msg{font-size:15px;padding:11px 16px}}
+
+/* ===== Category tiles: single logo chevron instead of an arrow ===== */
+.wp-cat__chev{display:inline-block;width:.9em;height:.9em;margin-left:.08em;vertical-align:-.12em;transition:transform .25s ease}
+.wp-cat:hover .wp-cat__chev,.wp-cat:focus-visible .wp-cat__chev{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.wp-cat__chev{transition:none}}
