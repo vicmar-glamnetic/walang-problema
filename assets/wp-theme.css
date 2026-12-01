@@ -1290,3 +1290,7 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-cat__chev{display:inline-block;width:.9em;height:.9em;margin-left:.08em;vertical-align:-.12em;transition:transform .25s ease}
 .wp-cat:hover .wp-cat__chev,.wp-cat:focus-visible .wp-cat__chev{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.wp-cat__chev{transition:none}}
+.wp-link--chev{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}
+.wp-link__chev{flex:none;width:1em;height:1em;transition:transform .25s ease}
+.wp-link--chev:hover .wp-link__chev,.wp-link--chev:focus-visible .wp-link__chev{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.wp-link__chev{transition:none}}

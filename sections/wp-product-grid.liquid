@@ -14,7 +14,7 @@
       {%- if section.settings.kicker != blank -%}<p class="wp-hand wp-sec__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
       <h2 class="wp-hd wp-sec__title">{{ section.settings.heading | escape }}</h2>
     </div>
-    {%- if section.settings.link_label != blank -%}<a href="{{ section.settings.link | default: section.settings.collection.url | default: routes.all_products_collection_url }}" class="wp-link">{{ section.settings.link_label | escape }}</a>{%- endif -%}
+    {%- if section.settings.link_label != blank -%}<a href="{{ section.settings.link | default: section.settings.collection.url | default: routes.all_products_collection_url }}" class="wp-link wp-link--chev">{{ section.settings.link_label | escape }}{% render 'wp-chevron', class: 'wp-link__chev' %}</a>{%- endif -%}
   </div>
   {%- liquid
     assign grid_count = 0

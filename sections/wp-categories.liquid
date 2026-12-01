@@ -1,14 +1,14 @@
 <section class="wp-s wp-sec wp-cats{% if section.settings.layout == 'mosaic' %} wp-cats--mosaic{% endif %}" id="shop" {{ section.shopify_attributes }}>
   <div class="wp-sec__head">
     <h2 class="wp-hd wp-sec__title">{{ section.settings.heading | escape }}</h2>
-    {%- if section.settings.link_label != blank -%}<a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="wp-link">{{ section.settings.link_label | escape }}</a>{%- endif -%}
+    {%- if section.settings.link_label != blank -%}<a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="wp-link wp-link--chev">{{ section.settings.link_label | escape }}{% render 'wp-chevron', class: 'wp-link__chev' %}</a>{%- endif -%}
   </div>
   <div class="wp-cats__grid">
     {%- for block in section.blocks -%}
       <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="wp-cat{% if block.settings.image != blank %} wp-cat--photo{% endif %}" {% unless section.settings.layout == 'mosaic' %}style="background: {{ block.settings.bg }}; color: {{ block.settings.fg }}"{% endunless %} {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <span class="wp-cat__photo">{{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 700, 1200', sizes: '(min-width: 900px) 600px, 50vw', alt: '' }}</span>
-          <span class="wp-cat__name">{{ block.settings.title | escape }} <svg class="wp-cat__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3 C9.8 7.2 13.2 10.2 17.5 12 C13.2 13.8 9.8 16.8 6.5 21" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="wp-cat__name">{{ block.settings.title | escape }} {% render 'wp-chevron', class: 'wp-cat__chev' %}</span>
         {%- else -%}
           {% render 'wp-icon', name: block.settings.icon %}
           <span class="wp-cat__name">{{ block.settings.title | escape }}</span>
