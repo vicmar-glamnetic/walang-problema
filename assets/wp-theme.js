@@ -491,3 +491,54 @@
     update();
   });
 })();
+
+// Home page scroll reveals. Only items that start below the fold are hidden, so nothing blinks on load.
+// Skipped without IntersectionObserver or with reduced motion; the CSS lives in wp-theme.css ("Home animations").
+(function () {
+  var main = document.getElementById('MainContent');
+  if (!main || !main.querySelector('.wp-wide')) return;
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var selectors = ['.wp-strip__item', '.wp-sec__head', '.wp-grid > *', '.wp-cats__grid > *', '.wp-comm__grid > *', '.wp-trio__photo', '.wp-trio__copy', '.wp-story__copy', '.wp-story__art', '.wp-island__copy', '.wp-news__copy'];
+  var fold = window.innerHeight;
+  var pending = [];
+  function reveal(el) {
+    if (el.classList.contains('is-in')) return;
+    io.unobserve(el);
+    el.classList.add('is-in');
+    // Hand the element back to its own transitions (hover lifts) once it has arrived
+    var done = function () { el.classList.remove('wp-rv'); };
+    el.addEventListener('transitionend', function (e) { if (e.target === el && e.propertyName === 'opacity') done(); });
+    setTimeout(done, 1800);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { if (entry.isIntersecting) reveal(entry.target); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  // A fast fling can jump past an item without it ever intersecting; reveal anything already scrolled past.
+  // Capture catches scrolling on .page-wrapper too, which is the scroll container from 990px up.
+  var queued = false;
+  document.addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      pending = pending.filter(function (el) {
+        if (el.classList.contains('is-in')) return false;
+        if (el.getBoundingClientRect().top < window.innerHeight) { reveal(el); return false; }
+        return true;
+      });
+    });
+  }, { capture: true, passive: true });
+  selectors.forEach(function (sel) {
+    var seen = new Map();
+    main.querySelectorAll(sel).forEach(function (el) {
+      if (el.classList.contains('wp-rv') || el.getBoundingClientRect().top < fold) return;
+      var n = seen.get(el.parentNode) || 0;
+      seen.set(el.parentNode, n + 1);
+      el.style.setProperty('--wp-rv-delay', Math.min(n, 5) * 0.08 + 's');
+      el.classList.add('wp-rv');
+      io.observe(el);
+      pending.push(el);
+    });
+  });
+})();

@@ -1252,3 +1252,28 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .shopify-policy__body h2,.shopify-policy__body h3{font-size:22px}
 .shopify-policy__body h2:not(:first-child),.shopify-policy__body h3:not(:first-child){margin-top:24px;padding-top:24px}
 }
+
+/* ===== Home animations: hero entrance, scroll reveals, gentle island motion ===== */
+@keyframes wp-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes wp-settle{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes wp-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+@keyframes wp-glow{0%,100%{box-shadow:0 0 0 28px rgba(194,82,43,.2),0 0 0 62px rgba(194,82,43,.12)}50%{box-shadow:0 0 0 36px rgba(194,82,43,.16),0 0 0 76px rgba(194,82,43,.08)}}
+@keyframes wp-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* Hero: photo settles in, then the words arrive one after another */
+.wp-wide__photo img{animation:wp-settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+.wp-wide .wp-hero__kicker{animation:wp-rise .7s .15s cubic-bezier(.2,.7,.2,1) both}
+.wp-wide .wp-hero__title{animation:wp-rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
+.wp-wide .wp-hero__text{animation:wp-rise .7s .5s cubic-bezier(.2,.7,.2,1) both}
+.wp-wide .wp-hero__btns{animation:wp-rise .7s .65s cubic-bezier(.2,.7,.2,1) both}
+/* Scroll reveal: wp-theme.js adds .wp-rv to items below the fold, then .is-in when they scroll into view */
+.wp-rv{opacity:0;translate:0 28px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--wp-rv-delay,0s)}
+.wp-rv.is-in{opacity:1;translate:none}
+.wp-strip__item.is-in .wp-strip__icon{animation:wp-wiggle .8s calc(var(--wp-rv-delay,0s) + .35s) ease-in-out both}
+/* Island motion: the suns breathe and glow */
+.wp-news__sun{animation:wp-glow 6s ease-in-out infinite}
+.wp-trio__sun,.wp-island__sun{animation:wp-breathe 7s ease-in-out infinite}
+@media(max-width:640px){.wp-news__sun{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  .wp-wide__photo img,.wp-wide .wp-hero__kicker,.wp-wide .wp-hero__title,.wp-wide .wp-hero__text,.wp-wide .wp-hero__btns,.wp-news__sun,.wp-trio__sun,.wp-island__sun,.wp-strip__item.is-in .wp-strip__icon{animation:none}
+  .wp-rv{opacity:1;translate:none;transition:none}
+}
