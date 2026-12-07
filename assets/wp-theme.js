@@ -482,11 +482,20 @@
             img.alt = prod.title + (s.sel.length ? ', ' + s.sel.join(', ') : '');
             var picked = s.sel.filter(function (x, k) { return prod.options[k] !== 'Title'; }).join(' · ');
             dlg.querySelector('[data-wp-set-cap="' + idx + '"]').textContent = prod.short + (picked ? ' · ' + picked : '');
-            dlg.querySelector('[data-wp-set-line="' + idx + '"]').textContent = prod.title + (picked ? ' (' + picked + ')' : '') + ' ' + (v ? money(v.price) : '');
+            var line = dlg.querySelector('[data-wp-set-line="' + idx + '"]');
+            line.textContent = '';
+            line.appendChild(make('span', '', prod.title + (picked ? ' (' + picked + ')' : '')));
+            line.appendChild(make('span', 'wp-set__amt', v ? money(v.price) : ''));
           });
           var save = dlg.querySelector('[data-wp-set-save]');
-          if (setPrice && sum > setPrice) { save.hidden = false; save.textContent = 'You save ' + money(sum - setPrice) + '!'; }
-          else save.hidden = true;
+          var total = dlg.querySelector('[data-wp-set-total]');
+          if (setPrice && sum > setPrice) {
+            save.hidden = false;
+            save.textContent = 'You save ' + money(sum - setPrice) + '!';
+            total.textContent = '';
+            total.appendChild(make('s', '', money(sum)));
+            total.appendChild(document.createTextNode(' ' + money(setPrice)));
+          } else save.hidden = true;
           add.disabled = !ok;
           add.textContent = ok ? 'Add the set to cart' : 'Sold out, try another pick';
           if (focusKey) {
