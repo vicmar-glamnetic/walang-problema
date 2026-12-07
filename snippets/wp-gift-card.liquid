@@ -13,7 +13,18 @@
   if img2 == blank and o.image_1 == blank and prod.images.size > 1
     assign img2 = prod.images[1]
   endif
+  assign is_set = false
+  if o.slot_1_products.count > 0 and o.slot_2_products.count > 0
+    assign is_set = true
+    if img1 == blank
+      assign img1 = o.slot_1_products.first.featured_image
+    endif
+    if img2 == blank
+      assign img2 = o.slot_2_products.first.featured_image
+    endif
+  endif
   assign title = o.title | default: prod.title
+  assign set_id = 'set-' | append: title | handleize
   assign ready = false
   if prod != blank and prod.available
     assign ready = true
@@ -24,7 +35,7 @@
     <span class="wp-gift__bauble wp-gift__bauble--l" aria-hidden="true"></span>
     <span class="wp-gift__bauble wp-gift__bauble--r" aria-hidden="true"></span>
     {%- if o.badge != blank -%}<span class="wp-badge wp-gift__badge">{{ o.badge | escape }}</span>{%- endif -%}
-    <a class="wp-gift__photos" {% if prod != blank %}href="{{ prod.url }}"{% endif %} aria-label="{{ title | escape }}" {% if prod == blank %}role="img"{% endif %}>
+    <a class="wp-gift__photos" {% if is_set %}href="#{{ set_id }}" data-wp-set-open="{{ set_id }}"{% elsif prod != blank %}href="{{ prod.url }}"{% endif %} aria-label="{{ title | escape }}" {% if prod == blank and is_set == false %}role="img"{% endif %}>
       {%- if img1 != blank -%}
         <span class="wp-gift__photo">{{ img1 | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 900px) 220px, 45vw', alt: '' }}</span>
       {%- else -%}
@@ -48,7 +59,9 @@
       {%- endif -%}
     </p>
     {%- if o.choices != blank -%}<p class="wp-gift__choices">{{ o.choices | escape | newline_to_br }}</p>{%- endif -%}
-    {%- if prod2 != blank -%}
+    {%- if is_set -%}
+      <a href="#{{ set_id }}" class="wp-btn wp-btn--primary wp-gift__btn" data-wp-set-open="{{ set_id }}" aria-haspopup="dialog">{{ o.button_label | default: 'Build your set' | escape }}</a>
+    {%- elsif prod2 != blank -%}
       <div class="wp-gift__btns">
         {%- for pr in (1..2) -%}
           {%- liquid
@@ -76,3 +89,64 @@
     {%- endif -%}
   </div>
 </article>
+{%- if is_set -%}
+  {%- comment -%} Set builder: pick one item for each slot, both go to the cart together. The automatic discount sets the price. {%- endcomment -%}
+  <dialog class="wp-s wp-set" id="{{ set_id }}" aria-labelledby="{{ set_id }}-title" data-wp-set data-set-price="{{ o.price | escape }}">
+    <form class="wp-set__form" action="{{ routes.cart_add_url }}" method="post" data-wp-set-form>
+      <div class="wp-set__top">
+        <div>
+          <p class="wp-xmas__eyebrow">Christmas gift set</p>
+          <h2 class="wp-hd wp-set__title" id="{{ set_id }}-title">{{ title | escape }}</h2>
+        </div>
+        <p class="wp-set__price">{{ o.price | escape }}</p>
+        <button type="button" class="wp-set__close" data-wp-set-close aria-label="Close">&times;</button>
+      </div>
+      <div class="wp-set__body">
+        <div class="wp-set__photos">
+          {%- for n in (1..2) -%}
+            <figure class="wp-set__photo"><img data-wp-set-img="{{ forloop.index0 }}" alt="" width="600" height="750"><figcaption data-wp-set-cap="{{ forloop.index0 }}"></figcaption></figure>
+          {%- endfor -%}
+        </div>
+        <div class="wp-set__steps">
+          {%- for n in (1..2) -%}
+            {%- liquid
+              if n == 1
+                assign slot_label = o.slot_1_label | default: 'First gift'
+                assign slot_products = o.slot_1_products
+              else
+                assign slot_label = o.slot_2_label | default: 'Second gift'
+                assign slot_products = o.slot_2_products
+              endif
+            -%}
+            <fieldset class="wp-set__slot" data-wp-set-slot="{{ forloop.index0 }}"{% if n == 2 and o.match_slots %} data-match{% endif %}>
+              <legend class="wp-set__legend"><span class="wp-set__num">{{ n }}</span>{{ slot_label | escape }}</legend>
+              <div class="wp-set__opts" data-wp-set-opts></div>
+              <input type="hidden" name="items[{{ forloop.index0 }}][id]" value="" data-wp-set-id>
+              <input type="hidden" name="items[{{ forloop.index0 }}][quantity]" value="1">
+              <input type="hidden" name="items[{{ forloop.index0 }}][properties][Gift set]" value="{{ title | escape }}">
+              <script type="application/json" data-wp-set-data>
+                [
+                {%- for p in slot_products -%}
+                  {%- assign short = p.title | remove: ' T-shirt Kids' | remove: ' T-shirt' | remove: ' String bag' | remove: ' Patched caps' | remove: ' Patched Cap' | remove: ' Cap' -%}
+                  {%- if p.title contains 'Patched' -%}{%- assign short = short | append: ' Patched' -%}{%- endif -%}
+                  {"title": {{ p.title | json }}, "short": {{ short | replace: 'Walang Problema Patched', 'WP Patched' | json }}, "image": {{ p.featured_image | image_url: width: 700 | json }},
+                   "options": {{ p.options | json }},
+                   "variants": [{%- for v in p.variants -%}{"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price }}, "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 700 | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+                ]
+              </script>
+            </fieldset>
+          {%- endfor -%}
+          <div class="wp-set__sum" aria-live="polite">
+            <p class="wp-set__line" data-wp-set-line="0"></p>
+            <p class="wp-set__line" data-wp-set-line="1"></p>
+            <p class="wp-set__total"><span>Set price</span> <strong data-wp-set-total>{{ o.price | escape }}</strong></p>
+            <p class="wp-hand wp-set__save" data-wp-set-save hidden></p>
+          </div>
+          <button type="submit" class="wp-btn wp-btn--primary wp-set__add" data-wp-set-add>Add the set to cart</button>
+          <p class="wp-set__note">The set price shows in your cart as a discount on the second item.</p>
+        </div>
+      </div>
+    </form>
+  </dialog>
+{%- endif -%}

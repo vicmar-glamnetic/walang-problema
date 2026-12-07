@@ -293,7 +293,7 @@
     })();
     // Add to cart without leaving the page, then slide the cart drawer open.
     // "Buy it now" and pages without the drawer keep the normal form submit.
-    document.querySelectorAll('.wp-card form, #wp-product-form').forEach(function (form) {
+    document.querySelectorAll('.wp-card form, #wp-product-form, [data-wp-set-form]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         var items = cartDrawer && cartDrawer.querySelector('cart-items-component');
         if (!items) return;
@@ -346,10 +346,13 @@
         var CartLinesUpdateEvent = (await events).CartLinesUpdateEvent;
         var wasEmpty = !!cartDrawer.querySelector('[data-cart-drawer-empty]');
         var deferred = CartLinesUpdateEvent.createPromise();
+        // One item (product forms) or several (set builder: items[n][id])
+        var lines = body.get('id') ? [{ merchandiseId: String(body.get('id')), quantity: Number(body.get('quantity')) || 1 }] : [];
+        for (var n = 0; body.get('items[' + n + '][id]'); n++) lines.push({ merchandiseId: String(body.get('items[' + n + '][id]')), quantity: Number(body.get('items[' + n + '][quantity]')) || 1 });
         form.dispatchEvent(new CartLinesUpdateEvent({
           action: 'add',
           context: 'product',
-          lines: [{ merchandiseId: String(body.get('id')), quantity: Number(body.get('quantity')) || 1 }],
+          lines: lines,
           promise: deferred.promise
         }));
         deferred.resolve({ cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart), detail: { items: cart.items, sections: data.sections, source: 'wp-theme', didError: false } });
@@ -366,6 +369,164 @@
         clearTimeout(slow);
       }
     }
+    // Christmas set builder (snippets/wp-gift-card): one pick per step, both items go to the cart together.
+    // The price comes from an automatic "buy X get Y" discount in the admin, not from this code.
+    (function () {
+      var sets = document.querySelectorAll('[data-wp-set]');
+      if (!sets.length) return;
+      function make(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+      function money(c) {
+        var cur = (window.Shopify && window.Shopify.currency && window.Shopify.currency.active) || 'PHP';
+        try { return new Intl.NumberFormat('en-PH', { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(c / 100); }
+        catch (e) { return (c / 100).toFixed(0); }
+      }
+      function values(prod, k) { var out = []; prod.variants.forEach(function (v) { if (out.indexOf(v.options[k]) < 0) out.push(v.options[k]); }); return out; }
+      // A value is pickable if some in-stock variant has it and agrees with the options chosen before it
+      function possible(prod, sel, k, val) {
+        return prod.variants.some(function (v) { return v.available && v.options[k] === val && v.options.every(function (o, j) { return j >= k || o === sel[j]; }); });
+      }
+      function find(prod, sel) { return prod.variants.find(function (v) { return v.options.every(function (o, j) { return o === sel[j]; }); }); }
+      function isColor(name) { return /^colou?r$/i.test(name); }
+
+      sets.forEach(function (dlg) {
+        var form = dlg.querySelector('form');
+        var add = dlg.querySelector('[data-wp-set-add]');
+        var setPrice = (parseInt((dlg.dataset.setPrice || '').replace(/[^0-9]/g, ''), 10) || 0) * 100;
+        var focusKey = '';
+        var slots = Array.prototype.map.call(dlg.querySelectorAll('[data-wp-set-slot]'), function (el) {
+          var data = [];
+          try { data = JSON.parse(el.querySelector('[data-wp-set-data]').textContent); } catch (e) { console.error('[wp-set]', e); }
+          return { el: el, data: data, p: 0, sel: [], match: el.hasAttribute('data-match'), opts: el.querySelector('[data-wp-set-opts]'), id: el.querySelector('[data-wp-set-id]') };
+        });
+        if (slots.length !== 2 || !slots[0].data.length || !slots[1].data.length) return;
+        // Start on the first design that has stock
+        slots.forEach(function (s) { var i = s.data.findIndex(function (d) { return d.variants.some(function (v) { return v.available; }); }); s.p = Math.max(0, i); });
+
+        function settle(s) {
+          var prod = s.data[s.p];
+          prod.options.forEach(function (name, k) {
+            var vals = values(prod, k);
+            if (!s.sel[k] || vals.indexOf(s.sel[k]) < 0 || !possible(prod, s.sel, k, s.sel[k])) {
+              // Start sizes on M, the safest gift guess, when it is in stock
+              if (/^size$/i.test(name) && vals.indexOf('M') >= 0 && possible(prod, s.sel, k, 'M')) { s.sel[k] = 'M'; return; }
+              s.sel[k] = vals.find(function (v) { return possible(prod, s.sel, k, v); }) || vals[0];
+            }
+          });
+          s.sel.length = prod.options.length;
+        }
+        function follow() {
+          // Mini & Me: step 2 uses the same design as step 1, and the same colour when it has it
+          var s = slots[1], lead = slots[0];
+          if (!s.match) return;
+          var p = Math.min(lead.p, s.data.length - 1);
+          if (p !== s.p) { s.p = p; s.sel = []; }
+          var prod = s.data[s.p], leadProd = lead.data[lead.p];
+          prod.options.forEach(function (name, k) {
+            if (!isColor(name)) return;
+            var j = leadProd.options.findIndex(isColor);
+            if (j >= 0 && values(prod, k).indexOf(lead.sel[j]) >= 0 && possible(prod, s.sel, k, lead.sel[j])) s.sel[k] = lead.sel[j];
+          });
+        }
+        function group(s, idx, label, vals, cur, isOk, pick) {
+          var wrap = make('div', 'wp-opt wp-set__group');
+          var head = make('div', 'wp-opt__label');
+          var name = make('span', '', label + ': ');
+          name.appendChild(make('strong', '', cur));
+          head.appendChild(name);
+          wrap.appendChild(head);
+          var row = make('div', 'wp-sizes');
+          vals.forEach(function (v) {
+            var b = make('button', 'wp-size', v);
+            b.type = 'button';
+            b.dataset.key = idx + '|' + label + '|' + v;
+            b.setAttribute('aria-pressed', String(v === cur));
+            if (!isOk(v)) { b.disabled = true; b.setAttribute('data-unavailable', ''); b.title = 'Sold out'; }
+            b.addEventListener('click', function () { focusKey = b.dataset.key; pick(v); update(); });
+            row.appendChild(b);
+          });
+          wrap.appendChild(row);
+          s.opts.appendChild(wrap);
+        }
+        function draw(s, idx) {
+          var prod = s.data[s.p];
+          s.opts.textContent = '';
+          if (s.match) {
+            var note = make('p', 'wp-set__match', 'Print: ');
+            note.appendChild(make('strong', '', prod.short));
+            note.appendChild(document.createTextNode(' (matches step 1)'));
+            s.opts.appendChild(note);
+          } else if (s.data.length > 1) {
+            group(s, idx, 'Design', s.data.map(function (d) { return d.short; }), prod.short,
+              function (v) { return s.data.some(function (d) { return d.short === v && d.variants.some(function (x) { return x.available; }); }); },
+              function (v) { s.p = s.data.findIndex(function (d) { return d.short === v; }); s.sel = []; });
+          }
+          prod.options.forEach(function (name, k) {
+            var vals = values(prod, k);
+            if (name === 'Title' && vals.length === 1) return;
+            group(s, idx, name, vals, s.sel[k], function (v) { return possible(prod, s.sel, k, v); }, function (v) { s.sel[k] = v; });
+          });
+        }
+        function update() {
+          settle(slots[0]); follow(); settle(slots[1]);
+          var ok = true, sum = 0;
+          slots.forEach(function (s, idx) {
+            draw(s, idx);
+            var prod = s.data[s.p], v = find(prod, s.sel);
+            var good = !!(v && v.available);
+            ok = ok && good;
+            s.id.value = good ? v.id : '';
+            if (v) sum += v.price;
+            var img = dlg.querySelector('[data-wp-set-img="' + idx + '"]');
+            var src = (v && v.image) || prod.image;
+            if (src && img.getAttribute('src') !== src) img.src = src;
+            img.alt = prod.title + (s.sel.length ? ', ' + s.sel.join(', ') : '');
+            var picked = s.sel.filter(function (x, k) { return prod.options[k] !== 'Title'; }).join(' · ');
+            dlg.querySelector('[data-wp-set-cap="' + idx + '"]').textContent = prod.short + (picked ? ' · ' + picked : '');
+            dlg.querySelector('[data-wp-set-line="' + idx + '"]').textContent = prod.title + (picked ? ' (' + picked + ')' : '') + ' ' + (v ? money(v.price) : '');
+          });
+          var save = dlg.querySelector('[data-wp-set-save]');
+          if (setPrice && sum > setPrice) { save.hidden = false; save.textContent = 'You save ' + money(sum - setPrice) + '!'; }
+          else save.hidden = true;
+          add.disabled = !ok;
+          add.textContent = ok ? 'Add the set to cart' : 'Sold out, try another pick';
+          if (focusKey) {
+            var again = dlg.querySelector('[data-key="' + CSS.escape(focusKey) + '"]');
+            if (again && !again.disabled) again.focus();
+            focusKey = '';
+          }
+        }
+        var drawn = false;
+        function open() {
+          if (!drawn) { update(); drawn = true; }
+          if (!dlg.open) dlg.showModal();
+          if (location.hash !== '#' + dlg.id) history.replaceState(null, '', '#' + dlg.id);
+        }
+        dlg.addEventListener('close', function () {
+          if (location.hash === '#' + dlg.id) history.replaceState(null, '', location.pathname + location.search);
+        });
+        dlg.querySelector('[data-wp-set-close]').addEventListener('click', function () { dlg.close(); });
+        // A click on the dimmed backdrop closes it
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.querySelectorAll('[data-wp-set-open="' + dlg.id + '"]').forEach(function (b) {
+          b.addEventListener('click', function (e) { e.preventDefault(); open(); });
+        });
+        // The builder is modal, so step aside for the loading screen and the cart drawer.
+        // If adding fails, come back with the message.
+        form.addEventListener('submit', function (e) {
+          if (!e.defaultPrevented || !add || add.disabled) return;
+          dlg.close();
+          var started = Date.now();
+          var watch = setInterval(function () {
+            var msg = form.querySelector('.wp-form-msg');
+            if (cartDrawer && cartDrawer.isOpen) clearInterval(watch);
+            else if (msg && !msg.hidden && msg.textContent) { clearInterval(watch); dlg.showModal(); }
+            else if (Date.now() - started > 20000) clearInterval(watch);
+          }, 200);
+        });
+        // Links like /pages/christmas#set-the-island-duo open the set straight away
+        if (location.hash === '#' + dlg.id) open();
+      });
+    })();
     // Quantity steppers
     document.querySelectorAll('[data-wp-qty]').forEach(function (box) {
       var input = box.querySelector('input');

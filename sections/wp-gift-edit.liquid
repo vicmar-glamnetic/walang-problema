@@ -139,7 +139,13 @@
         { "type": "image_picker", "id": "image_1", "label": "Photo 1 (empty uses the product photo)" },
         { "type": "image_picker", "id": "image_2", "label": "Photo 2, for sets" },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose your gift" },
-        { "type": "text", "id": "button_2_label", "label": "Second product button label" }
+        { "type": "text", "id": "button_2_label", "label": "Second product button label" },
+        { "type": "header", "content": "Set builder (fill both to make a set)" },
+        { "type": "text", "id": "slot_1_label", "label": "Step 1 label", "default": "Choose your tee" },
+        { "type": "product_list", "id": "slot_1_products", "label": "Step 1 products", "limit": 8 },
+        { "type": "text", "id": "slot_2_label", "label": "Step 2 label", "default": "Choose your cap" },
+        { "type": "product_list", "id": "slot_2_products", "label": "Step 2 products", "limit": 8 },
+        { "type": "checkbox", "id": "match_slots", "label": "Step 2 follows the design picked in step 1", "info": "For Mini & Me: list the products in the same order in both steps.", "default": false }
       ]
     }
   ],

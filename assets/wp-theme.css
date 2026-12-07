@@ -1388,3 +1388,45 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-gift__btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .wp-gift__btns .wp-gift__btn{margin-top:0}
 @media(max-width:640px){.wp-gift__btns{flex-direction:column}}
+/* Christmas set builder (dialog in wp-gift-card) */
+.wp-set{width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:28px;background:#F4EBDD;color:#1B2421;box-shadow:0 24px 60px rgba(27,36,33,.3);overflow:auto;overscroll-behavior:contain}
+.wp-set::backdrop{background:rgba(27,36,33,.55)}
+.wp-set__form{margin:0}
+.wp-set__top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:20px 24px 16px 28px;background:#F4EBDD;border-bottom:1px solid #E2D5BF}
+.wp-set__top > div{flex:1;min-width:0}
+.wp-set__top .wp-xmas__eyebrow{margin:0 0 2px}
+.wp-set__title{margin:0;font-size:32px;line-height:1.1}
+.wp-set__price{margin:0;font:700 26px Fredoka,sans-serif;white-space:nowrap}
+.wp-set__close{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #0E4D4F;background:transparent;color:#0E4D4F;font-size:26px;line-height:1;cursor:pointer;padding:0}
+.wp-set__close:hover{background:#0E4D4F;color:#fff}
+.wp-set__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:24px 28px 28px}
+.wp-set__photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:start;position:sticky;top:104px}
+.wp-set__photo{margin:0;background:#fff;border:1px solid #E2D5BF;border-radius:18px;padding:10px 10px 8px;box-shadow:0 8px 20px rgba(27,36,33,.06)}
+.wp-set__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#F4EBDD}
+.wp-set__photo figcaption{margin-top:8px;font-size:13px;line-height:1.35;text-align:center;color:#4B5A3A;min-height:2.7em}
+.wp-set__slot{margin:0 0 22px;padding:0;border:0;min-width:0}
+.wp-set__legend{display:flex;align-items:center;gap:10px;padding:0;margin-bottom:14px;font:700 20px Fredoka,sans-serif;color:#0E4D4F}
+.wp-set__num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#C2522B;color:#fff;font-size:15px}
+.wp-set__group{margin-bottom:14px}
+.wp-set__group .wp-opt__label strong{font-weight:600;color:#C2522B}
+.wp-set__group .wp-sizes{gap:8px}
+.wp-set__group .wp-size{min-height:44px;font-size:14px}
+.wp-set__group .wp-size[disabled]{cursor:not-allowed}
+.wp-set__match{margin:0 0 14px;font-size:15px}
+.wp-set__sum{margin:4px 0 16px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #E2D5BF}
+.wp-set__line{margin:0 0 6px;font-size:14px;color:#3B4440}
+.wp-set__total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 0;padding-top:10px;border-top:1px dashed #CDBFA6;font-weight:600}
+.wp-set__total strong{font:700 24px Fredoka,sans-serif;color:#0E4D4F}
+.wp-set__save{margin:4px 0 0;font-size:24px;text-align:right}
+.wp-set__add{width:100%;box-sizing:border-box}
+.wp-set__note{margin:10px 0 0;font-size:13px;color:#4B5A3A;text-align:center}
+.wp-set .wp-form-msg{margin:10px 0 0;color:#C2522B;font-weight:600}
+@media(max-width:900px){
+.wp-set{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+.wp-set__body{grid-template-columns:1fr;padding:16px 20px 28px;gap:18px}
+.wp-set__photos{position:static}
+.wp-set__top{padding:14px 16px 12px 20px}
+.wp-set__title{font-size:24px}
+.wp-set__price{font-size:20px}
+}
+@media(max-width:640px){.wp-set__photo figcaption{font-size:12px}}
