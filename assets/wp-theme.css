@@ -1475,3 +1475,84 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-set__total strong{color:#fff}
 .wp-set__total s{color:#fff;opacity:.7}
 .wp-set__save{color:#F7C873}
+/* Christmas gift edit, festive pass: parol, sparkles, price sticker, how it works, savings, feature cards */
+.wp-xmas__parol{position:absolute;z-index:1;top:30px;left:47%;width:84px;height:auto;transform-origin:60px 0;animation:wpParol 5s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+@keyframes wpParol{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.wp-xmas__sparkles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.wp-xmas__sparkles i{position:absolute;width:14px;height:14px;background:#F7C873;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.8;animation:wpTwinkle 3.2s ease-in-out infinite}
+.wp-xmas__sparkles i:nth-child(1){top:22%;left:4%}
+.wp-xmas__sparkles i:nth-child(2){top:68%;left:40%;width:10px;height:10px;animation-delay:.6s}
+.wp-xmas__sparkles i:nth-child(3){top:30%;left:58%;width:18px;height:18px;animation-delay:1.2s}
+.wp-xmas__sparkles i:nth-child(4){top:80%;left:8%;width:10px;height:10px;animation-delay:1.8s;background:#F4EBDD}
+.wp-xmas__sparkles i:nth-child(5){top:18%;left:92%;animation-delay:.9s;background:#F4EBDD}
+.wp-xmas__sparkles i:nth-child(6){top:84%;left:62%;width:12px;height:12px;animation-delay:2.3s}
+.wp-xmas__sparkles i:nth-child(7){top:52%;left:30%;width:8px;height:8px;animation-delay:1.5s;background:#F4EBDD}
+@keyframes wpTwinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.35}50%{transform:scale(1.1) rotate(20deg);opacity:.95}}
+.wp-xmas__in{padding-bottom:56px}
+.wp-xmas__title{text-shadow:0 4px 0 rgba(0,0,0,.12)}
+.wp-xmas__art .wp-gift__frame{box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.wp-xmas__from{position:absolute;z-index:3;top:-28px;left:-30px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:112px;margin:0;border-radius:50%;background:#F7C873;color:#1B2421;box-shadow:0 10px 22px rgba(0,0,0,.22),0 0 0 4px #fff inset,0 0 0 6px #F7C873 inset;transform:rotate(-12deg);line-height:1}
+.wp-xmas__from span{font:400 20px "Sue Ellen Francisco",cursive;color:#8A3416}
+.wp-xmas__from strong{font:700 26px Fredoka,sans-serif}
+/* How it works */
+.wp-xmas__how{list-style:none;margin:8px 0 0;padding:22px 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;background:#fff;border:1px solid #E2D5BF;border-radius:24px;box-shadow:0 10px 24px rgba(27,36,33,.06)}
+.wp-xmas__step{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.4;color:#3B4440}
+.wp-xmas__step + .wp-xmas__step{border-left:2px dashed #E2D5BF;padding-left:22px}
+.wp-xmas__step strong{display:block;font-size:19px;color:#0E4D4F;margin-bottom:2px}
+.wp-xmas__step-num{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#C2522B;color:#fff;font:700 20px Fredoka,sans-serif;box-shadow:0 0 0 4px #F4EBDD}
+.wp-xmas__step:nth-child(2) .wp-xmas__step-num{background:#2A8C8C}
+.wp-xmas__step:nth-child(3) .wp-xmas__step-num{background:#F7C873;color:#1B2421}
+/* Group headings get a little gold star */
+.wp-xmas__eyebrow--star{display:flex;align-items:center;gap:8px}
+.wp-xmas__eyebrow--star::before{content:"";flex:none;width:16px;height:16px;background:#F7C873;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.wp-xmas__group + .wp-xmas__group{margin-top:24px;border-top:2px dashed #E2D5BF}
+/* Saving: sticker on the photos and a line under the price */
+.wp-gift__save{position:absolute;z-index:3;top:34px;right:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:74px;height:74px;border-radius:50%;background:#F7C873;color:#1B2421;font:700 18px/1 Fredoka,sans-serif;transform:rotate(10deg);box-shadow:0 8px 16px rgba(27,36,33,.18),0 0 0 3px #fff inset}
+.wp-gift__save span{font:400 16px "Sue Ellen Francisco",cursive;color:#8A3416}
+.wp-gift__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.wp-gift__price s{font-size:17px}
+.wp-gift__saving{display:inline-block;padding:3px 10px;border-radius:999px;background:#C2522B;color:#fff;font:600 13px Inter,sans-serif;letter-spacing:.02em}
+/* Rows with one or two gifts: wide cards, photos beside the words */
+@media(min-width:901px){
+.wp-xmas__grid--n1{grid-template-columns:minmax(0,1fr)}
+.wp-xmas__grid--n1 .wp-gift{flex-direction:row;align-items:center;gap:48px;padding:28px;border-radius:28px;background:rgba(42,140,140,.1)}
+.wp-xmas__grid--n1 .wp-gift__frame{flex:0 0 min(560px,52%)}
+.wp-xmas__grid--n1 .wp-gift__info{flex:1;justify-content:center;gap:10px}
+.wp-xmas__grid--n1 .wp-gift__title{font-size:40px}
+.wp-xmas__grid--n1 .wp-gift__price{font-size:28px}
+.wp-xmas__grid--n1 .wp-gift__choices{font-size:17px;max-width:460px}
+.wp-xmas__grid--n1 .wp-gift__btn{margin-top:8px;min-height:54px;padding:0 32px;font-size:16px}
+}
+@media(min-width:1200px){
+.wp-xmas__grid--n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wp-xmas__grid--n2 .wp-gift{flex-direction:row;align-items:center;gap:28px}
+.wp-xmas__grid--n2 .wp-gift__frame{flex:0 0 56%}
+.wp-xmas__grid--n2 .wp-gift__info{justify-content:center}
+}
+/* The save sticker sits on the corner: the right bauble steps aside, and a badge moves left */
+.wp-gift__save{top:-18px;right:-14px}
+.wp-gift__frame:has(.wp-gift__save) .wp-gift__bauble--r{display:none}
+.wp-gift__frame:has(.wp-gift__save) .wp-gift__badge{right:auto;left:52px}
+.wp-xmas__parol{width:96px}
+/* The lone gift of a row, on a lagoon panel */
+@media(min-width:901px){
+.wp-xmas__grid--n1 .wp-gift{background:#2A8C8C;color:#F4EBDD;box-shadow:0 16px 34px rgba(14,77,79,.2)}
+.wp-xmas__grid--n1 .wp-gift__title,.wp-xmas__grid--n1 .wp-gift__price{color:#fff}
+.wp-xmas__grid--n1 .wp-gift__title a:hover{color:#F7C873}
+.wp-xmas__grid--n1 .wp-gift__choices{color:#F4EBDD}
+.wp-xmas__grid--n1 .wp-gift__btn{background:#F7C873;border-color:#F7C873;color:#1B2421}
+.wp-xmas__grid--n1 .wp-gift__btn:hover{background:#fff;border-color:#fff;color:#0E4D4F}
+}
+@media(max-width:900px){
+.wp-xmas__parol{left:auto;right:14px;top:20px;width:60px}
+.wp-xmas__how{grid-template-columns:1fr;gap:14px;padding:18px}
+.wp-xmas__step + .wp-xmas__step{border-left:0;padding-left:0;border-top:2px dashed #E2D5BF;padding-top:14px}
+.wp-xmas__from{width:92px;height:92px;top:-22px;left:-10px}
+.wp-xmas__from span{font-size:17px}
+.wp-xmas__from strong{font-size:21px}
+}
+@media(max-width:640px){
+.wp-xmas__parol{width:48px;right:8px}
+.wp-xmas__sparkles i:nth-child(n+5){display:none}
+}
+@media(prefers-reduced-motion:reduce){.wp-xmas__parol,.wp-xmas__sparkles i{animation:none}}

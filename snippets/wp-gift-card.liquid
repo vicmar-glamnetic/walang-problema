@@ -27,6 +27,23 @@
       endfor
     endif
   endif
+  comment
+    What the set would cost bought separately (first product of each step), for the saving
+  endcomment
+  assign worth = 0
+  assign save = 0
+  if is_set
+    for sp in o.slot_1_products limit: 1
+      assign worth = worth | plus: sp.price
+    endfor
+    for sp in o.slot_2_products limit: 1
+      assign worth = worth | plus: sp.price
+    endfor
+    assign set_cents = o.price | remove: '₱' | remove: ',' | strip | times: 100
+    if set_cents > 0 and worth > set_cents
+      assign save = worth | minus: set_cents
+    endif
+  endif
   assign title = o.title | default: prod.title
   assign set_id = 'set-' | append: title | handleize
   assign ready = false
@@ -39,6 +56,7 @@
     <span class="wp-gift__bauble wp-gift__bauble--l" aria-hidden="true"></span>
     <span class="wp-gift__bauble wp-gift__bauble--r" aria-hidden="true"></span>
     {%- if o.badge != blank -%}<span class="wp-badge wp-gift__badge">{{ o.badge | escape }}</span>{%- endif -%}
+    {%- if save > 0 -%}<span class="wp-gift__save" aria-hidden="true"><span>Save</span> {{ save | money_without_trailing_zeros }}</span>{%- endif -%}
     <a class="wp-gift__photos" {% if is_set %}href="#{{ set_id }}" data-wp-set-open="{{ set_id }}"{% elsif prod != blank %}href="{{ prod.url }}"{% endif %} aria-label="{{ title | escape }}" {% if prod == blank and is_set == false %}role="img"{% endif %}>
       {%- if img1 != blank -%}
         <span class="wp-gift__photo">{{ img1 | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 900px) 220px, 45vw', alt: '' }}</span>
@@ -59,7 +77,9 @@
         {%- if prod.compare_at_price > prod.price -%}<s>{{ prod.compare_at_price | money_without_trailing_zeros }}</s> {% endif -%}
         {{- prod.price | money_without_trailing_zeros -}}
       {%- else -%}
+        {%- if save > 0 -%}<s>{{ worth | money_without_trailing_zeros }}</s> {% endif -%}
         {{- o.price | escape -}}
+        {%- if save > 0 -%} <span class="wp-gift__saving">You save {{ save | money_without_trailing_zeros }}</span>{%- endif -%}
       {%- endif -%}
     </p>
     {%- if o.choices != blank -%}<p class="wp-gift__choices">{{ o.choices | escape | newline_to_br }}</p>{%- endif -%}

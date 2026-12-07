@@ -11,6 +11,24 @@
       assign jump_count = jump_count | plus: 1
     endif
   endfor
+  comment
+    Lowest gift price, in cents, for the "Gifts from" sticker on the hero photo
+  endcomment
+  assign from_price = 0
+  for block in section.blocks
+    if block.type == 'offer'
+      if block.settings.product != blank
+        assign bp = block.settings.product.price
+      else
+        assign bp = block.settings.price | remove: '₱' | remove: ',' | strip | times: 100
+      endif
+      if bp > 0
+        if from_price == 0 or bp < from_price
+          assign from_price = bp
+        endif
+      endif
+    endif
+  endfor
 -%}
 <section class="wp-s wp-xmas" {{ section.shopify_attributes }}>
   <div class="wp-xmas__hero">
@@ -19,6 +37,17 @@
       {%- assign bulbs = '60,33,#F7C873|200,55,#C2522B|340,58,#F4EBDD|480,33,#F7C873|620,10,#C2522B|760,11,#F4EBDD|900,43,#F7C873|1040,46,#C2522B|1180,28,#F4EBDD|1320,28,#F7C873' | split: '|' -%}
       {%- for b in bulbs -%}{%- assign p = b | split: ',' -%}<circle cx="{{ p[0] }}" cy="{{ p[1] | plus: 9 }}" r="7" fill="{{ p[2] }}"></circle>{%- endfor -%}
     </svg>
+    {%- comment -%} Parol, the Filipino Christmas star lantern, swaying under the lights {%- endcomment -%}
+    <svg class="wp-xmas__parol" viewBox="0 0 120 210" aria-hidden="true">
+      <line x1="60" y1="0" x2="60" y2="22" stroke="#F4EBDD" stroke-opacity=".5" stroke-width="2"></line>
+      <path d="M60 22 L73 52 L106 55 L81 77 L88 110 L60 93 L32 110 L39 77 L14 55 L47 52 Z" fill="#F7C873" stroke="#C2522B" stroke-width="3" stroke-linejoin="round"></path>
+      <path d="M60 42 L67 58 L85 60 L71 72 L75 90 L60 81 L45 90 L49 72 L35 60 L53 58 Z" fill="#C2522B"></path>
+      <circle cx="60" cy="68" r="8" fill="#F4EBDD"></circle>
+      <path d="M50 104 C46 130 56 150 48 176" fill="none" stroke="#C2522B" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M60 98 C64 128 54 152 62 196" fill="none" stroke="#F7C873" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M70 104 C74 130 64 150 72 172" fill="none" stroke="#F4EBDD" stroke-width="4" stroke-linecap="round"></path>
+    </svg>
+    <span class="wp-xmas__sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     {%- assign hero_1 = section.settings.image_1 -%}
     {%- assign hero_2 = section.settings.image_2 -%}
     {%- if hero_1 == blank -%}{% render 'wp-palm', class: 'wp-palm wp-palm--xmas', color: '#2A8C8C' %}{%- endif -%}
@@ -52,6 +81,7 @@
             </span>
             {%- if section.settings.image_label != blank -%}<p class="wp-gift__ribbon"><span>{{ section.settings.image_label | escape }}</span></p>{%- endif -%}
             {%- if section.settings.image_caption != blank -%}<p class="wp-gift__items">{{ section.settings.image_caption | escape }}</p>{%- endif -%}
+            {%- if from_price > 0 -%}<p class="wp-xmas__from"><span>Gifts from</span> <strong>{{ from_price | money_without_trailing_zeros }}</strong></p>{%- endif -%}
           </div>
         </div>
       {%- endif -%}
@@ -60,6 +90,31 @@
   </div>
 
   <div class="wp-xmas__body">
+    {%- if section.settings.step_1 != blank -%}
+      <ol class="wp-xmas__how">
+        {%- for n in (1..3) -%}
+          {%- liquid
+            case n
+              when 1
+                assign st = section.settings.step_1
+                assign sx = section.settings.step_1_text
+              when 2
+                assign st = section.settings.step_2
+                assign sx = section.settings.step_2_text
+              else
+                assign st = section.settings.step_3
+                assign sx = section.settings.step_3_text
+            endcase
+          -%}
+          {%- if st != blank -%}
+            <li class="wp-xmas__step">
+              <span class="wp-xmas__step-num">{{ n }}</span>
+              <span><strong class="wp-hd">{{ st | escape }}</strong>{%- if sx != blank -%}<span>{{ sx | escape }}</span>{%- endif -%}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
     {%- comment -%} Gifts placed before the first group heading. {%- endcomment -%}
     {%- capture loose -%}
       {%- for block in section.blocks -%}
@@ -73,11 +128,16 @@
         {%- assign next = forloop.index -%}
         <div class="wp-xmas__group" id="gift-{{ group.settings.heading | handleize }}" {{ group.shopify_attributes }}>
           <div class="wp-xmas__head">
-            {%- if group.settings.kicker != blank -%}<p class="wp-xmas__eyebrow">{{ group.settings.kicker | escape }}</p>{%- endif -%}
+            {%- if group.settings.kicker != blank -%}<p class="wp-xmas__eyebrow wp-xmas__eyebrow--star">{{ group.settings.kicker | escape }}</p>{%- endif -%}
             <h2 class="wp-hd wp-xmas__h2">{{ group.settings.heading | escape }}</h2>
             {%- if group.settings.text != blank -%}<p class="wp-hand wp-xmas__sub">{{ group.settings.text | escape }}</p>{%- endif -%}
           </div>
-          <div class="wp-xmas__grid">
+          {%- assign count = 0 -%}
+          {%- for block in section.blocks offset: next -%}
+            {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
+            {%- assign count = count | plus: 1 -%}
+          {%- endfor -%}
+          <div class="wp-xmas__grid wp-xmas__grid--n{{ count | at_most: 3 }}">
             {%- for block in section.blocks offset: next -%}
               {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
               {% render 'wp-gift-card', block: block %}
@@ -104,13 +164,20 @@
   "settings": [
     { "type": "text", "id": "kicker", "label": "Handwritten line", "default": "Walang stress this Christmas" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Christmas Gift Edit" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we wrap it up with a bow." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we do the rest." },
     { "type": "text", "id": "notice", "label": "Delivery notice (empty hides it)", "default": "J&T takes 5 to 15 business days to reach you, so order early. Even Santa needs a head start." },
     { "type": "header", "content": "Hero photos" },
     { "type": "image_picker", "id": "image_1", "label": "Photo 1 (empty hides the framed photos)" },
     { "type": "image_picker", "id": "image_2", "label": "Photo 2" },
     { "type": "text", "id": "image_label", "label": "Ribbon", "default": "The Island Duo" },
     { "type": "text", "id": "image_caption", "label": "Caption", "default": "1 T-shirt + 1 cap" },
+    { "type": "header", "content": "How it works (empty step 1 hides it)" },
+    { "type": "text", "id": "step_1", "label": "Step 1", "default": "Pick a gift" },
+    { "type": "text", "id": "step_1_text", "label": "Step 1 text", "default": "One island favourite or a set of two." },
+    { "type": "text", "id": "step_2", "label": "Step 2", "default": "Choose designs and sizes" },
+    { "type": "text", "id": "step_2_text", "label": "Step 2 text", "default": "Each item in a set gets its own pick." },
+    { "type": "text", "id": "step_3", "label": "Step 3", "default": "The set price is automatic" },
+    { "type": "text", "id": "step_3_text", "label": "Step 3 text", "default": "It shows up in your cart. No codes, walang problema." },
     { "type": "header", "content": "Gift wrapping strip" },
     { "type": "text", "id": "wrap_heading", "label": "Heading (empty hides the strip)", "default": "Gift wrapping and a personal note" },
     { "type": "text", "id": "wrap_text", "label": "Text", "default": "Add them on the product page. Tell us what to write, we keep the secret." }
