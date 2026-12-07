@@ -17,10 +17,14 @@
   if o.slot_1_products.count > 0 and o.slot_2_products.count > 0
     assign is_set = true
     if img1 == blank
-      assign img1 = o.slot_1_products.first.featured_image
+      for sp in o.slot_1_products limit: 1
+        assign img1 = sp.featured_image
+      endfor
     endif
     if img2 == blank
-      assign img2 = o.slot_2_products.first.featured_image
+      for sp in o.slot_2_products limit: 1
+        assign img2 = sp.featured_image
+      endfor
     endif
   endif
   assign title = o.title | default: prod.title
