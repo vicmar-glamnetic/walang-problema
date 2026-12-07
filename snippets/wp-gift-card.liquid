@@ -7,7 +7,7 @@
   assign prod2 = o.product_2
   assign img1 = o.image_1 | default: prod.featured_image
   assign img2 = o.image_2
-  if img2 == blank and prod2 != blank
+  if img2 == blank and o.image_1 == blank and prod2 != blank
     assign img2 = prod2.featured_image
   endif
   if img2 == blank and o.image_1 == blank and prod.images.size > 1
