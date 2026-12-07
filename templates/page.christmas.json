@@ -22,7 +22,8 @@
             "button_label": "WP Patched Cap",
             "product": "walang-problema-patched-caps",
             "product_2": "animal-patched-cap",
-            "button_2_label": "Animal Patched Cap"
+            "button_2_label": "Animal Patched Cap",
+            "image_1": "shopify://shop_images/xmas-wp-patched-cap-green.jpg"
           }
         },
         "hat_lover": {
@@ -34,7 +35,8 @@
             "price": "₱650",
             "badge": "",
             "button_label": "Choose your gift",
-            "product": "washed-cotton-hat"
+            "product": "washed-cotton-hat",
+            "image_1": "shopify://shop_images/xmas-bucket-hat-yellow.jpg"
           }
         },
         "island_muse": {
@@ -78,7 +80,9 @@
               "walang-problema-patched-caps",
               "animal-patched-cap"
             ],
-            "match_slots": false
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
+            "image_2": "shopify://shop_images/xmas-hornbill-cap.jpg"
           }
         },
         "everyday_island": {
@@ -104,7 +108,9 @@
               "turtle-string-bag",
               "walang-problema-string-bag"
             ],
-            "match_slots": false
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-tee-back-green.jpg",
+            "image_2": "shopify://shop_images/xmas-bw-palm-trees-string-bag.jpg"
           }
         },
         "island_essentials": {
@@ -124,7 +130,9 @@
             "slot_2_products": [
               "magic-sarap-boxers"
             ],
-            "match_slots": false
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-bucket-hat-orange.jpg",
+            "image_2": "shopify://shop_images/xmas-magic-sarap-boxers.jpg"
           }
         },
         "g3": {
@@ -158,7 +166,9 @@
               "palm-tree-t-shirt",
               "walang-prob-lama-t-shirt"
             ],
-            "match_slots": false
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
+            "image_2": "shopify://shop_images/xmas-haynako-tee-navy.jpg"
           }
         },
         "besties": {
@@ -180,7 +190,9 @@
               "walang-problema-patched-caps",
               "animal-patched-cap"
             ],
-            "match_slots": false
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-wp-patched-cap-green.jpg",
+            "image_2": "shopify://shop_images/xmas-wp-patched-cap-pink.jpg"
           }
         },
         "g4": {
@@ -214,7 +226,9 @@
               "turtle-t-shirt-kids",
               "no-drama-t-shirt-kids"
             ],
-            "match_slots": true
+            "match_slots": true,
+            "image_1": "shopify://shop_images/xmas-mini-me-adult.jpg",
+            "image_2": "shopify://shop_images/xmas-mini-me-kids.jpg"
           }
         }
       },
@@ -240,8 +254,8 @@
         "notice": "J&T takes 5 to 15 business days to reach you, so order early. Even Santa needs a head start.",
         "wrap_heading": "Gift wrapping and a personal note",
         "wrap_text": "Coming soon. We are wrapping up the details, literally.",
-        "image_1": "shopify://shop_images/Palm-Tree-T-shirt-ARMY-GREEN-4.jpg",
-        "image_2": "shopify://shop_images/HORNBILL-black.png",
+        "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
+        "image_2": "shopify://shop_images/xmas-hornbill-cap.jpg",
         "image_label": "The Island Duo",
         "image_caption": "1 T-shirt + 1 cap"
       }
