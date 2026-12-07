@@ -1,0 +1,148 @@
+{%- comment -%}
+  Christmas Gift Edit landing page.
+  Blocks: "group" starts a new row of offers with its own heading; "offer" is one gift card.
+  An offer with a product uses that product's link, price and photos. Without one it shows the
+  typed price and "Coming soon", so the page can be built before the bundle products exist.
+{%- endcomment -%}
+{%- liquid
+  assign jump_count = 0
+  for block in section.blocks
+    if block.type == 'group' and block.settings.heading != blank
+      assign jump_count = jump_count | plus: 1
+    endif
+  endfor
+-%}
+<section class="wp-s wp-xmas" {{ section.shopify_attributes }}>
+  <div class="wp-xmas__hero">
+    <svg class="wp-xmas__lights" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 C180 70 360 70 540 20 C720 -10 900 70 1080 40 C1260 10 1350 40 1440 20" fill="none" stroke="#F4EBDD" stroke-opacity=".35" stroke-width="2"></path>
+      {%- assign bulbs = '60,33,#F7C873|200,55,#C2522B|340,58,#F4EBDD|480,33,#F7C873|620,10,#C2522B|760,11,#F4EBDD|900,43,#F7C873|1040,46,#C2522B|1180,28,#F4EBDD|1320,28,#F7C873' | split: '|' -%}
+      {%- for b in bulbs -%}{%- assign p = b | split: ',' -%}<circle cx="{{ p[0] }}" cy="{{ p[1] | plus: 9 }}" r="7" fill="{{ p[2] }}"></circle>{%- endfor -%}
+    </svg>
+    {%- assign hero_1 = section.settings.image_1 -%}
+    {%- assign hero_2 = section.settings.image_2 -%}
+    {%- if hero_1 == blank -%}{% render 'wp-palm', class: 'wp-palm wp-palm--xmas', color: '#2A8C8C' %}{%- endif -%}
+    <div class="wp-xmas__in{% if hero_1 != blank %} wp-xmas__in--art{% endif %}">
+      <div class="wp-xmas__copy">
+      <nav class="wp-crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {{ page.title | default: section.settings.heading | escape }}</nav>
+      {%- if section.settings.kicker != blank -%}<p class="wp-hand wp-xmas__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h1 class="wp-hd wp-xmas__title">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      {%- if section.settings.text != blank -%}<p class="wp-xmas__text">{{ section.settings.text | escape | newline_to_br }}</p>{%- endif -%}
+      {%- if jump_count > 1 -%}
+        <nav class="wp-xmas__jump" aria-label="Gift types">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'group' and block.settings.heading != blank -%}
+              <a href="#gift-{{ block.settings.heading | handleize }}" class="wp-xmas__chip">{{ block.settings.heading | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+      {%- if section.settings.notice != blank -%}
+        <p class="wp-xmas__notice">{% render 'wp-icon', name: 'truck' %}<span>{{ section.settings.notice | escape }}</span></p>
+      {%- endif -%}
+      </div>
+      {%- if hero_1 != blank -%}
+        <div class="wp-xmas__art">
+          <div class="wp-gift__frame{% if hero_2 != blank %} wp-gift--pair{% endif %}">
+            <span class="wp-gift__bauble wp-gift__bauble--l" aria-hidden="true"></span>
+            <span class="wp-gift__bauble wp-gift__bauble--r" aria-hidden="true"></span>
+            <span class="wp-gift__photos">
+              <span class="wp-gift__photo">{{ hero_1 | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 900', sizes: '(min-width: 900px) 300px, 45vw', alt: hero_1.alt }}</span>
+              {%- if hero_2 != blank -%}<span class="wp-gift__photo">{{ hero_2 | image_url: width: 900 | image_tag: loading: 'eager', widths: '400, 600, 900', sizes: '(min-width: 900px) 300px, 45vw', alt: hero_2.alt }}</span>{%- endif -%}
+            </span>
+            {%- if section.settings.image_label != blank -%}<p class="wp-gift__ribbon"><span>{{ section.settings.image_label | escape }}</span></p>{%- endif -%}
+            {%- if section.settings.image_caption != blank -%}<p class="wp-gift__items">{{ section.settings.image_caption | escape }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="wp-xmas__wave" aria-hidden="true"><path d="M0 30 C240 0 480 60 720 30 C960 0 1200 60 1440 30 L1440 60 L0 60 Z" fill="#F4EBDD"></path></svg>
+  </div>
+
+  <div class="wp-xmas__body">
+    {%- comment -%} Gifts placed before the first group heading. {%- endcomment -%}
+    {%- capture loose -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
+        {% render 'wp-gift-card', block: block %}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if loose != blank -%}<div class="wp-xmas__group"><div class="wp-xmas__grid">{{ loose }}</div></div>{%- endif -%}
+    {%- for group in section.blocks -%}
+      {%- if group.type == 'group' -%}
+        {%- assign next = forloop.index -%}
+        <div class="wp-xmas__group" id="gift-{{ group.settings.heading | handleize }}" {{ group.shopify_attributes }}>
+          <div class="wp-xmas__head">
+            {%- if group.settings.kicker != blank -%}<p class="wp-xmas__eyebrow">{{ group.settings.kicker | escape }}</p>{%- endif -%}
+            <h2 class="wp-hd wp-xmas__h2">{{ group.settings.heading | escape }}</h2>
+            {%- if group.settings.text != blank -%}<p class="wp-hand wp-xmas__sub">{{ group.settings.text | escape }}</p>{%- endif -%}
+          </div>
+          <div class="wp-xmas__grid">
+            {%- for block in section.blocks offset: next -%}
+              {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
+              {% render 'wp-gift-card', block: block %}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.wrap_heading != blank or section.settings.wrap_text != blank -%}
+      <div class="wp-xmas__wrap">
+        <span class="wp-xmas__wrap-icon">{% render 'wp-icon', name: 'heart' %}</span>
+        <p>
+          {%- if section.settings.wrap_heading != blank -%}<strong>{{ section.settings.wrap_heading | escape }}</strong>{%- endif -%}
+          {%- if section.settings.wrap_text != blank -%} <span>{{ section.settings.wrap_text | escape }}</span>{%- endif -%}
+        </p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "WP Christmas gift edit",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Handwritten line", "default": "Walang stress this Christmas" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Christmas Gift Edit" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we wrap it up with a bow." },
+    { "type": "text", "id": "notice", "label": "Delivery notice (empty hides it)", "default": "J&T takes 5 to 15 business days to reach you, so order early. Even Santa needs a head start." },
+    { "type": "header", "content": "Hero photos" },
+    { "type": "image_picker", "id": "image_1", "label": "Photo 1 (empty hides the framed photos)" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo 2" },
+    { "type": "text", "id": "image_label", "label": "Ribbon", "default": "The Island Duo" },
+    { "type": "text", "id": "image_caption", "label": "Caption", "default": "1 T-shirt + 1 cap" },
+    { "type": "header", "content": "Gift wrapping strip" },
+    { "type": "text", "id": "wrap_heading", "label": "Heading (empty hides the strip)", "default": "Gift wrapping and a personal note" },
+    { "type": "text", "id": "wrap_text", "label": "Text", "default": "Add them on the product page. Tell us what to write, we keep the secret." }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group heading",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Small line above", "default": "Christmas gift edit" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Gift sets" },
+        { "type": "text", "id": "text", "label": "Handwritten line" }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Gift",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product (uses its link, price and photos)" },
+        { "type": "product", "id": "product_2", "label": "Second product, for an either-or gift" },
+        { "type": "text", "id": "title", "label": "Title (empty uses the product title)" },
+        { "type": "text", "id": "items", "label": "What is inside", "default": "1 T-shirt + 1 cap" },
+        { "type": "textarea", "id": "choices", "label": "What the customer chooses" },
+        { "type": "text", "id": "price", "label": "Price shown when no product is set", "default": "₱1,399" },
+        { "type": "text", "id": "badge", "label": "Badge, for example New" },
+        { "type": "image_picker", "id": "image_1", "label": "Photo 1 (empty uses the product photo)" },
+        { "type": "image_picker", "id": "image_2", "label": "Photo 2, for sets" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose your gift" },
+        { "type": "text", "id": "button_2_label", "label": "Second product button label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "WP Christmas gift edit" }]
+}
+{% endschema %}

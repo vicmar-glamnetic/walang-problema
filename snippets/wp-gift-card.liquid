@@ -1,0 +1,78 @@
+{%- comment -%}
+  One gift card on the Christmas gift edit. Accepts: block (an "offer" block of wp-gift-edit).
+{%- endcomment -%}
+{%- liquid
+  assign o = block.settings
+  assign prod = o.product
+  assign prod2 = o.product_2
+  assign img1 = o.image_1 | default: prod.featured_image
+  assign img2 = o.image_2
+  if img2 == blank and prod2 != blank
+    assign img2 = prod2.featured_image
+  endif
+  if img2 == blank and o.image_1 == blank and prod.images.size > 1
+    assign img2 = prod.images[1]
+  endif
+  assign title = o.title | default: prod.title
+  assign ready = false
+  if prod != blank and prod.available
+    assign ready = true
+  endif
+-%}
+<article class="wp-gift{% if img2 != blank %} wp-gift--pair{% endif %}" {{ block.shopify_attributes }}>
+  <div class="wp-gift__frame">
+    <span class="wp-gift__bauble wp-gift__bauble--l" aria-hidden="true"></span>
+    <span class="wp-gift__bauble wp-gift__bauble--r" aria-hidden="true"></span>
+    {%- if o.badge != blank -%}<span class="wp-badge wp-gift__badge">{{ o.badge | escape }}</span>{%- endif -%}
+    <a class="wp-gift__photos" {% if prod != blank %}href="{{ prod.url }}"{% endif %} aria-label="{{ title | escape }}" {% if prod == blank %}role="img"{% endif %}>
+      {%- if img1 != blank -%}
+        <span class="wp-gift__photo">{{ img1 | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 900px) 220px, 45vw', alt: '' }}</span>
+      {%- else -%}
+        <span class="wp-gift__photo wp-gift__photo--empty">{% render 'wp-icon', name: 'heart' %}</span>
+      {%- endif -%}
+      {%- if img2 != blank -%}
+        <span class="wp-gift__photo">{{ img2 | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 900px) 220px, 45vw', alt: '' }}</span>
+      {%- endif -%}
+    </a>
+    <p class="wp-gift__ribbon"><span>{{ title | escape }}</span></p>
+    {%- if o.items != blank -%}<p class="wp-gift__items">{{ o.items | escape }}</p>{%- endif -%}
+  </div>
+  <div class="wp-gift__info">
+    <h3 class="wp-hd wp-gift__title">{% if prod != blank %}<a href="{{ prod.url }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</h3>
+    <p class="wp-gift__price">
+      {%- if prod != blank -%}
+        {%- if prod.compare_at_price > prod.price -%}<s>{{ prod.compare_at_price | money_without_trailing_zeros }}</s> {% endif -%}
+        {{- prod.price | money_without_trailing_zeros -}}
+      {%- else -%}
+        {{- o.price | escape -}}
+      {%- endif -%}
+    </p>
+    {%- if o.choices != blank -%}<p class="wp-gift__choices">{{ o.choices | escape | newline_to_br }}</p>{%- endif -%}
+    {%- if prod2 != blank -%}
+      <div class="wp-gift__btns">
+        {%- for pr in (1..2) -%}
+          {%- liquid
+            if pr == 1
+              assign bp = prod
+              assign bl = o.button_label | default: prod.title
+            else
+              assign bp = prod2
+              assign bl = o.button_2_label | default: prod2.title
+            endif
+          -%}
+          {%- if bp.available -%}
+            <a href="{{ bp.url }}" class="wp-btn wp-btn--{% if pr == 1 %}primary{% else %}ghost{% endif %} wp-gift__btn">{{ bl | escape }}</a>
+          {%- else -%}
+            <span class="wp-btn wp-btn--ghost wp-gift__btn" aria-disabled="true">{{ bl | escape }}: {{ 'products.product.sold_out' | t }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif ready -%}
+      <a href="{{ prod.url }}" class="wp-btn wp-btn--primary wp-gift__btn">{{ o.button_label | default: 'Choose your gift' | escape }}</a>
+    {%- elsif prod != blank -%}
+      <span class="wp-btn wp-btn--ghost wp-gift__btn" aria-disabled="true">{{ 'products.product.sold_out' | t }}</span>
+    {%- else -%}
+      <span class="wp-btn wp-btn--ghost wp-gift__btn" aria-disabled="true">Coming soon</span>
+    {%- endif -%}
+  </div>
+</article>
