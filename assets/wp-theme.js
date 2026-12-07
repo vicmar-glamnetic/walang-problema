@@ -381,9 +381,11 @@
         catch (e) { return (c / 100).toFixed(0); }
       }
       function values(prod, k) { var out = []; prod.variants.forEach(function (v) { if (out.indexOf(v.options[k]) < 0) out.push(v.options[k]); }); return out; }
-      // A value is pickable if some in-stock variant has it and agrees with the options chosen before it
-      function possible(prod, sel, k, val) {
-        return prod.variants.some(function (v) { return v.available && v.options[k] === val && v.options.every(function (o, j) { return j >= k || o === sel[j]; }); });
+      // In stock, and not the exact item step 1 took when only one is left
+      function usable(v, avoid) { return v.available && !(avoid && v.id === avoid && v.two === false); }
+      // A value is pickable if some usable variant has it and agrees with the options chosen before it
+      function possible(prod, sel, k, val, avoid) {
+        return prod.variants.some(function (v) { return usable(v, avoid) && v.options[k] === val && v.options.every(function (o, j) { return j >= k || o === sel[j]; }); });
       }
       function find(prod, sel) { return prod.variants.find(function (v) { return v.options.every(function (o, j) { return o === sel[j]; }); }); }
       function isColor(name) { return /^colou?r$/i.test(name); }
@@ -401,15 +403,23 @@
         if (slots.length !== 2 || !slots[0].data.length || !slots[1].data.length) return;
         // Start on the first design that has stock
         slots.forEach(function (s) { var i = s.data.findIndex(function (d) { return d.variants.some(function (v) { return v.available; }); }); s.p = Math.max(0, i); });
+        // Two picks from the same list (Tee Duo, Besties): start step 2 on another design, so the two gifts differ
+        var titles = function (s) { return s.data.map(function (d) { return d.title; }).join('|'); };
+        if (!slots[1].match && slots[1].data.length > 1 && titles(slots[0]) === titles(slots[1])) {
+          for (var n = 1; n < slots[1].data.length; n++) {
+            var q = (slots[0].p + n) % slots[1].data.length;
+            if (slots[1].data[q].variants.some(function (v) { return v.available; })) { slots[1].p = q; break; }
+          }
+        }
 
         function settle(s) {
           var prod = s.data[s.p];
           prod.options.forEach(function (name, k) {
             var vals = values(prod, k);
-            if (!s.sel[k] || vals.indexOf(s.sel[k]) < 0 || !possible(prod, s.sel, k, s.sel[k])) {
+            if (!s.sel[k] || vals.indexOf(s.sel[k]) < 0 || !possible(prod, s.sel, k, s.sel[k], s.avoid)) {
               // Start sizes on M, the safest gift guess, when it is in stock
-              if (/^size$/i.test(name) && vals.indexOf('M') >= 0 && possible(prod, s.sel, k, 'M')) { s.sel[k] = 'M'; return; }
-              s.sel[k] = vals.find(function (v) { return possible(prod, s.sel, k, v); }) || vals[0];
+              if (/^size$/i.test(name) && vals.indexOf('M') >= 0 && possible(prod, s.sel, k, 'M', s.avoid)) { s.sel[k] = 'M'; return; }
+              s.sel[k] = vals.find(function (v) { return possible(prod, s.sel, k, v, s.avoid); }) || vals[0];
             }
           });
           s.sel.length = prod.options.length;
@@ -424,7 +434,7 @@
           prod.options.forEach(function (name, k) {
             if (!isColor(name)) return;
             var j = leadProd.options.findIndex(isColor);
-            if (j >= 0 && values(prod, k).indexOf(lead.sel[j]) >= 0 && possible(prod, s.sel, k, lead.sel[j])) s.sel[k] = lead.sel[j];
+            if (j >= 0 && values(prod, k).indexOf(lead.sel[j]) >= 0 && possible(prod, s.sel, k, lead.sel[j], s.avoid)) s.sel[k] = lead.sel[j];
           });
         }
         function group(s, idx, label, vals, cur, isOk, pick) {
@@ -463,16 +473,19 @@
           prod.options.forEach(function (name, k) {
             var vals = values(prod, k);
             if (name === 'Title' && vals.length === 1) return;
-            group(s, idx, name, vals, s.sel[k], function (v) { return possible(prod, s.sel, k, v); }, function (v) { s.sel[k] = v; });
+            group(s, idx, name, vals, s.sel[k], function (v) { return possible(prod, s.sel, k, v, s.avoid); }, function (v) { s.sel[k] = v; });
           });
         }
         function update() {
-          settle(slots[0]); follow(); settle(slots[1]);
+          settle(slots[0]);
+          var first = find(slots[0].data[slots[0].p], slots[0].sel);
+          slots[1].avoid = first ? first.id : 0;
+          follow(); settle(slots[1]);
           var ok = true, sum = 0;
           slots.forEach(function (s, idx) {
             draw(s, idx);
             var prod = s.data[s.p], v = find(prod, s.sel);
-            var good = !!(v && v.available);
+            var good = !!(v && usable(v, s.avoid));
             ok = ok && good;
             s.id.value = good ? v.id : '';
             if (v) sum += v.price;

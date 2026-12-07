@@ -135,7 +135,7 @@
                   {%- if p.title contains 'Patched' -%}{%- assign short = short | append: ' Patched' -%}{%- endif -%}
                   {"title": {{ p.title | json }}, "short": {{ short | replace: 'Walang Problema Patched', 'WP Patched' | json }}, "image": {{ p.featured_image | image_url: width: 700 | json }},
                    "options": {{ p.options | json }},
-                   "variants": [{%- for v in p.variants -%}{"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price }}, "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 700 | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}
+                   "variants": [{%- for v in p.variants -%}{"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "two": {% if v.inventory_management == blank or v.inventory_policy == 'continue' or v.inventory_quantity > 1 %}true{% else %}false{% endif %}, "price": {{ v.price }}, "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 700 | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}
                 {%- endfor -%}
                 ]
               </script>
