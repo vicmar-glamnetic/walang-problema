@@ -45,7 +45,8 @@
             "choices": "Choose a colourway. Each one has its own photo.",
             "price": "₱650",
             "badge": "",
-            "button_label": "Choose your gift"
+            "button_label": "Choose your gift",
+            "image_1": "shopify://shop_images/island-muse-silk-top.jpg"
           }
         },
         "g2": {
