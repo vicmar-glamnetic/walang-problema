@@ -64,7 +64,20 @@
             "choices": "Tee: Kayak, Haynako, Palm Tree or Walang Prob-Lama.\nCap: WP Patched or Animal Patched.",
             "price": "₱1,399",
             "badge": "",
-            "button_label": "Build your set"
+            "button_label": "Build your set",
+            "slot_1_label": "Choose your tee",
+            "slot_1_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "slot_2_label": "Choose your cap",
+            "slot_2_products": [
+              "walang-problema-patched-caps",
+              "animal-patched-cap"
+            ],
+            "match_slots": false
           }
         },
         "everyday_island": {
@@ -75,7 +88,22 @@
             "choices": "Tee: Kayak, Haynako, Palm Tree or Walang Prob-Lama.\nBag: BW Palm Trees, Tricycle, Turtle or Walang Problema.",
             "price": "₱1,249",
             "badge": "",
-            "button_label": "Build your set"
+            "button_label": "Build your set",
+            "slot_1_label": "Choose your tee",
+            "slot_1_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "slot_2_label": "Choose your string bag",
+            "slot_2_products": [
+              "bw-palm-trees-string-bag",
+              "tricycle-string-bag",
+              "turtle-string-bag",
+              "walang-problema-string-bag"
+            ],
+            "match_slots": false
           }
         },
         "island_essentials": {
@@ -83,10 +111,19 @@
           "settings": {
             "title": "The Island Essentials",
             "items": "1 Washed Cotton Bucket Hat + 1 pair of Magic Sarap Boxers",
-            "choices": "Choose the hat colour and boxer size.",
+            "choices": "Choose the hat colour, then the boxer colour and size.",
             "price": "₱899",
             "badge": "",
-            "button_label": "Build your set"
+            "button_label": "Build your set",
+            "slot_1_label": "Choose your bucket hat",
+            "slot_1_products": [
+              "washed-cotton-hat"
+            ],
+            "slot_2_label": "Choose your boxers",
+            "slot_2_products": [
+              "magic-sarap-boxers"
+            ],
+            "match_slots": false
           }
         },
         "g3": {
@@ -105,7 +142,22 @@
             "choices": "Kayak, Haynako, Palm Tree or Walang Prob-Lama. Each tee gets its own design and size.",
             "price": "₱1,599",
             "badge": "",
-            "button_label": "Build your set"
+            "button_label": "Build your set",
+            "slot_1_label": "Choose the first tee",
+            "slot_1_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "slot_2_label": "Choose the second tee",
+            "slot_2_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "match_slots": false
           }
         },
         "besties": {
@@ -116,7 +168,18 @@
             "choices": "WP Patched or Animal Patched, any mix. The same cap twice is fine.",
             "price": "₱1,199",
             "badge": "",
-            "button_label": "Build your set"
+            "button_label": "Build your set",
+            "slot_1_label": "Choose the first cap",
+            "slot_1_products": [
+              "walang-problema-patched-caps",
+              "animal-patched-cap"
+            ],
+            "slot_2_label": "Choose the second cap",
+            "slot_2_products": [
+              "walang-problema-patched-caps",
+              "animal-patched-cap"
+            ],
+            "match_slots": false
           }
         },
         "g4": {
@@ -135,7 +198,22 @@
             "choices": "Pick your matching print: Palm Tree, Long Logo, Turtle or No Drama. Then a size for each.",
             "price": "₱1,399",
             "badge": "New",
-            "button_label": "Build your set"
+            "button_label": "Build your set",
+            "slot_1_label": "Choose the print and adult size",
+            "slot_1_products": [
+              "palm-tree-t-shirt",
+              "long-logo-t-shirt",
+              "turtle-t-shirt",
+              "no-drama-t-shirt-2"
+            ],
+            "slot_2_label": "Choose the kids' size",
+            "slot_2_products": [
+              "palm-tree-t-shirt-kids",
+              "long-logo-t-shirt-kids",
+              "turtle-t-shirt-kids",
+              "no-drama-t-shirt-kids"
+            ],
+            "match_slots": true
           }
         }
       },
