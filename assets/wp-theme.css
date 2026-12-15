@@ -1556,3 +1556,6 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-xmas__sparkles i:nth-child(n+5){display:none}
 }
 @media(prefers-reduced-motion:reduce){.wp-xmas__parol,.wp-xmas__sparkles i{animation:none}}
+/* Announcement bar as a link */
+.wp-announce__link{color:inherit;text-decoration:underline;text-decoration-color:#F7C873;text-underline-offset:3px}
+.wp-announce__link:hover{color:#F7C873}

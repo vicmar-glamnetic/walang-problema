@@ -424,17 +424,40 @@
           });
           s.sel.length = prod.options.length;
         }
+        // The same colour, or the same family when the names differ (adult Light Pink, kids Pink)
+        function twin(val, vals) {
+          if (vals.indexOf(val) >= 0) return val;
+          var base = function (v) { return v.replace(/^(light|dark) /i, '').toLowerCase(); };
+          return vals.find(function (v) { return base(v) === base(val) && (v.toLowerCase() === base(v) || val.toLowerCase() === base(val)); });
+        }
+        function inStock(prod, k) { return values(prod, k).filter(function (v) { return prod.variants.some(function (x) { return x.available && x.options[k] === v; }); }); }
+        var led = '';
+        function startMatched() {
+          // Mini & Me: a newly picked design starts on a colour that both tees come in
+          var lead = slots[0], prod = lead.data[lead.p], kid = slots[1].data[Math.min(lead.p, slots[1].data.length - 1)];
+          if (!slots[1].match || lead.sel.length) return;
+          var j = prod.options.findIndex(isColor), k = kid.options.findIndex(isColor);
+          if (j < 0 || k < 0) return;
+          var shared = inStock(prod, j).filter(function (v) { return twin(v, inStock(kid, k)); });
+          if (shared.length) lead.sel[j] = shared[0];
+        }
         function follow() {
-          // Mini & Me: step 2 uses the same design as step 1, and the same colour when it has it
+          // Mini & Me: step 2 uses the same design as step 1, and the same colour when it has it.
+          // Only when step 1 changes, so a different kids colour can still be picked.
           var s = slots[1], lead = slots[0];
           if (!s.match) return;
+          var c = lead.data[lead.p].options.findIndex(isColor);
+          var now = lead.p + '|' + (c >= 0 ? lead.sel[c] : '');
+          if (now === led) return;
+          led = now;
           var p = Math.min(lead.p, s.data.length - 1);
           if (p !== s.p) { s.p = p; s.sel = []; }
           var prod = s.data[s.p], leadProd = lead.data[lead.p];
           prod.options.forEach(function (name, k) {
             if (!isColor(name)) return;
             var j = leadProd.options.findIndex(isColor);
-            if (j >= 0 && values(prod, k).indexOf(lead.sel[j]) >= 0 && possible(prod, s.sel, k, lead.sel[j], s.avoid)) s.sel[k] = lead.sel[j];
+            var same = j >= 0 && twin(lead.sel[j], inStock(prod, k));
+            if (same) s.sel[k] = same;
           });
         }
         function group(s, idx, label, vals, cur, isOk, pick) {
@@ -477,6 +500,7 @@
           });
         }
         function update() {
+          startMatched();
           settle(slots[0]);
           var first = find(slots[0].data[slots[0].p], slots[0].sel);
           slots[1].avoid = first ? first.id : 0;
