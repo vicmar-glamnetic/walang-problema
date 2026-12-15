@@ -6,7 +6,7 @@
         "g1": {
           "type": "group",
           "settings": {
-            "kicker": "Christmas gift edit · 01",
+            "kicker": "Christmas gift collection · 01",
             "heading": "Individual gifts",
             "text": "One perfect thing, no overthinking"
           }
@@ -54,7 +54,7 @@
         "g2": {
           "type": "group",
           "settings": {
-            "kicker": "Christmas gift edit · 02",
+            "kicker": "Christmas gift collection · 02",
             "heading": "Gift sets",
             "text": "Two gifts, one happy island soul"
           }
@@ -138,7 +138,7 @@
         "g3": {
           "type": "group",
           "settings": {
-            "kicker": "Christmas gift edit · 03",
+            "kicker": "Christmas gift collection · 03",
             "heading": "Gift sets for two",
             "text": "One for them, one for you. We won't tell."
           }
@@ -198,7 +198,7 @@
         "g4": {
           "type": "group",
           "settings": {
-            "kicker": "New · Christmas gift edit · 04",
+            "kicker": "New · Christmas gift collection · 04",
             "heading": "Mini & Me",
             "text": "Matching tees for the big one and the little one"
           }
@@ -249,9 +249,9 @@
       ],
       "settings": {
         "kicker": "Walang stress this Christmas",
-        "heading": "Christmas Gift Edit",
+        "heading": "Christmas Gift Collection",
         "text": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we do the rest.",
-        "notice": "J&T takes 5 to 15 business days to reach you, so order early. Even Santa needs a head start.",
+        "notice": "Delivery before Christmas isn't guaranteed. J&T takes 5 to 15 business days, and even Santa needs a head start.",
         "wrap_heading": "Gift wrapping and a personal note",
         "wrap_text": "Coming soon. We are wrapping up the details, literally.",
         "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",

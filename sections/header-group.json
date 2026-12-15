@@ -14,7 +14,8 @@
     "announcement": {
       "type": "wp-announcement",
       "settings": {
-        "text": "Island Life in cotton. Spread the joy and wear it with pride."
+        "text": "The Christmas Gift Collection is here! Gifts from ₱650",
+        "link": "shopify://pages/christmas"
       }
     },
     "header": {
