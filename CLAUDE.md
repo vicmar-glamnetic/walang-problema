@@ -5,7 +5,7 @@ Context for Claude Code working in this repo. Read this before making any change
 ## The store
 - Brand: Walang Problema ("No Problem" in Tagalog), island lifestyle clothing from El Nido, Palawan, Philippines. Playful, cheeky, never corporate.
 - Client contact: Laura (walangproblemabrand@gmail.com). Developer: VJ Yanson.
-- Store: walang-problema-gikh10et.myshopify.com. Old site: walangproblema.com on WooCommerce (still live until cutover).
+- Store: walang-problema-gikh10et.myshopify.com, live at walangproblema.com since 17 Dec 2026 (DNS at Bluehost; mail records still point to Bluehost hosting). The old WooCommerce site is off the domain.
 - Currency PHP, prices include tax, tax not collected. Timezone set to Asia/Singapore (UTC+8, Shopify has no Manila option).
 - Shipping: J&T Standard Delivery, flat ₱190, 5 to 15 business days, Philippines only.
 - Returns: 7 days, unworn and in original packaging. No returns on underwear, swimwear or accessories.
@@ -78,12 +78,13 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Keep commits small with clear messages.
 - Use `{{ value | escape }}` for text settings and `newline_to_br` where multi-line text is allowed.
 
-## Still open (as of Nov 2026)
-- Payment providers, Square sync app, photos for 20 drafts, 4 product reviews, missing blog images: all waiting on Laura.
+## Still open (as of Dec 2026)
+- Payments: Maya (GCash tested; card untested). Refunds from Shopify failed for test order #1318; refund in Maya or by hand.
+- Stock: the website sells CONVAN stock from Square. Until the Trunk sync is set up, stock is copied by hand (scripts outside the repo); staff take online orders off CONVAN in Square.
+- Photos for 20 drafts, 4 product reviews, missing blog images: waiting on Laura.
 - 9 of 10 blog posts have no featured image.
 - Waiting on Laura: photos for 29 colors, a clean group photo without the round logo for the hero, an OK on "The Horny" cap on the homepage, and consent for the people in the social photos.
 - Checked on the storefront by Claude (Dec 2026): cart drawer with real products (desktop and mobile), search suggestions and results page, newsletter sign-up (creates a customer tagged `newsletter`). Checkout opens but cannot take payment until providers are set up.
 - The only inventory location, "Shop location", has no address. Fill it in (needed for the Square sync and shipping); Laura to confirm the street address.
-- Right after the DNS switch: verify the domain in Google Search Console, submit `/sitemap.xml`, and watch the coverage report for 404s.
-- Contact page shows hello@walangproblema.com; confirm the domain email works after the DNS switch or change to the Gmail address.
-- Cutover: paid plan, freeze Woo, import past orders and new customers, DNS switch, test redirects, test order.
+- Now that the domain is live: verify it in Google Search Console, submit `/sitemap.xml`, and watch the coverage report for 404s.
+- Cutover done (17 Dec 2026): paid plan, DNS switch, redirects tested, test order. Still to do: import Woo orders after 16 Nov 2026.
