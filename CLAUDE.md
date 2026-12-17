@@ -9,7 +9,8 @@ Context for Claude Code working in this repo. Read this before making any change
 - Currency PHP, prices include tax, tax not collected. Timezone set to Asia/Singapore (UTC+8, Shopify has no Manila option).
 - Shipping: J&T Standard Delivery, flat ₱190, 5 to 15 business days, Philippines only.
 - Returns: 7 days, unworn and in original packaging. No returns on underwear, swimwear or accessories.
-- Payments shown in footer: GCash, Credit card, Bank transfer (BPI). No cash on delivery.
+- Payments: everything goes through Maya Checkout ("Credit/Debit Cards and e-Wallets"): cards, GCash, Maya, ShopeePay and QR Ph. BPI customers pay by scanning the QR Ph code in their bank app; there is no manual bank transfer. No cash on delivery.
+- Footer payment line (`pay_fallback` in `sections/footer-group.json`, Dec 2026): "GCash · Maya · Credit card · QR Ph (BPI and other banks)". The FAQ page says the same. Keep both in step with what checkout offers.
 - In-store POS: Square (to be synced with Shopify).
 
 ## Repo and sync
@@ -79,7 +80,7 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Use `{{ value | escape }}` for text settings and `newline_to_br` where multi-line text is allowed.
 
 ## Still open (as of Dec 2026)
-- Payments: Maya (GCash tested; card untested). Refunds from Shopify failed for test order #1318; refund in Maya or by hand.
+- Payments: Maya (GCash tested; card and QR Ph untested). Checkout shows the QR Ph logo, but confirm QR Ph is switched on in Maya Business Manager. Refunds from Shopify failed for test order #1318; refund in Maya or by hand.
 - Stock: the website sells CONVAN stock from Square. Until the Trunk sync is set up, stock is copied by hand (scripts outside the repo); staff take online orders off CONVAN in Square.
 - Photos for 20 drafts, 4 product reviews, missing blog images: waiting on Laura.
 - 9 of 10 blog posts have no featured image.
