@@ -147,15 +147,6 @@
       {%- endif -%}
     {%- endfor -%}
 
-    {%- if section.settings.wrap_heading != blank or section.settings.wrap_text != blank -%}
-      <div class="wp-xmas__wrap">
-        <span class="wp-xmas__wrap-icon">{% render 'wp-icon', name: 'heart' %}</span>
-        <p>
-          {%- if section.settings.wrap_heading != blank -%}<strong>{{ section.settings.wrap_heading | escape }}</strong>{%- endif -%}
-          {%- if section.settings.wrap_text != blank -%} <span>{{ section.settings.wrap_text | escape }}</span>{%- endif -%}
-        </p>
-      </div>
-    {%- endif -%}
   </div>
 </section>
 {% schema %}
@@ -177,10 +168,7 @@
     { "type": "text", "id": "step_2", "label": "Step 2", "default": "Choose designs and sizes" },
     { "type": "text", "id": "step_2_text", "label": "Step 2 text", "default": "Each item in a set gets its own pick." },
     { "type": "text", "id": "step_3", "label": "Step 3", "default": "The set price is automatic" },
-    { "type": "text", "id": "step_3_text", "label": "Step 3 text", "default": "It shows up in your cart. No codes, walang problema." },
-    { "type": "header", "content": "Gift wrapping strip" },
-    { "type": "text", "id": "wrap_heading", "label": "Heading (empty hides the strip)", "default": "Gift wrapping and a personal note" },
-    { "type": "text", "id": "wrap_text", "label": "Text", "default": "Add them on the product page. Tell us what to write, we keep the secret." }
+    { "type": "text", "id": "step_3_text", "label": "Step 3 text", "default": "It shows up in your cart. No codes, walang problema." }
   ],
   "blocks": [
     {

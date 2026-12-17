@@ -1348,12 +1348,6 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-gift__choices{margin:2px 0 10px;font-size:15px;line-height:1.5;color:#3B4440}
 .wp-gift__btn{margin-top:auto;align-self:flex-start;min-height:48px;padding:0 26px}
 .wp-gift__btn[aria-disabled="true"]{opacity:.6;cursor:default}
-/* gift wrapping strip */
-.wp-xmas__wrap{display:flex;align-items:center;gap:14px;margin-top:64px;padding:16px 28px 16px 16px;border-radius:999px;background:#0E4D4F;color:#F4EBDD}
-.wp-xmas__wrap p{margin:0;font-size:16px;line-height:1.45}
-.wp-xmas__wrap strong{color:#F7C873;margin-right:6px}
-.wp-xmas__wrap-icon{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#C2522B;color:#fff}
-.wp-xmas__wrap-icon svg{width:28px;height:28px}
 @media(prefers-reduced-motion:reduce){.wp-gift__frame,.wp-xmas__chip{transition:none}.wp-gift:hover .wp-gift__frame{transform:none}}
 @media(max-width:900px){
 .wp-xmas__in{padding-top:96px}
@@ -1374,7 +1368,6 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-xmas__grid{grid-template-columns:1fr;gap:36px}
 .wp-gift__title{font-size:24px}
 .wp-gift__btn{align-self:stretch}
-.wp-xmas__wrap{border-radius:24px;align-items:flex-start;padding:18px}
 }
 .wp-xmas__in--art{display:flex;flex-wrap:wrap;align-items:center;gap:40px 64px}
 .wp-xmas__copy{flex:1 1 480px;min-width:0}
