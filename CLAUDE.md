@@ -97,7 +97,7 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Waiting on Laura: photos for 29 colors, a clean group photo without the round logo for the hero, an OK on "The Horny" cap on the homepage, and consent for the people in the social photos.
 - Checked on the storefront by Claude (Dec 2026): cart drawer with real products (desktop and mobile), search suggestions and results page, newsletter sign-up (creates a customer tagged `newsletter`). Checkout opens but cannot take payment until providers are set up.
 - The only inventory location, "Shop location", has no address. Fill it in (needed for the Square sync and shipping); Laura to confirm the street address.
-- Search Console (verified 19 Dec 2026): submit `sitemap.xml`, request indexing for the home page, add Laura (walangproblemabrand@gmail.com) as Owner, and watch the Pages report for 404s from old WooCommerce URLs.
+- Search Console (verified 19 Dec 2026): sitemap `https://walangproblema.com/sitemap.xml` submitted (status Success) and home page indexing requested on 19 Dec 2026. Still to do: add Laura (walangproblemabrand@gmail.com) as Owner, and from late Dec watch the Pages report for 404s from old WooCommerce URLs.
 - Take the empty "Home page" collection (`frontpage`) off the Online Store channel; it is in the sitemap with no products. The Admin API connector refuses unpublishing, so do it in the admin.
 - Delete the unpublished "WP preview - alt text fix" theme (the connector cannot delete themes).
 - Cutover done (17 Dec 2026): paid plan, DNS switch, redirects tested, test order. Still to do: import Woo orders after 16 Nov 2026.
