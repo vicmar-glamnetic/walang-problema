@@ -89,10 +89,16 @@
           <li class="wp-fact"><span class="wp-fact__icon">{% render 'wp-icon', name: 'palm' %}</span><span><b>{{ section.settings.home_title | escape }}</b><small>{{ section.settings.home_text | escape }}</small></span></li>
         </ul>
       {%- endif -%}
+      {%- comment -%} "Size and fit" points to the size guide: only for clothing that comes in sizes, not one-size tops, caps, hats, bags or pouches {%- endcomment -%}
+      {%- assign has_sizes = false -%}
+      {%- case product.type -%}{%- when 'T-shirts', 'Kids T-shirts', 'Tops', 'Shorts', 'Pants', 'Underwear' -%}
+        {%- for opt in product.options -%}{%- assign opt_key = opt | downcase -%}{%- if opt_key == 'size' -%}{%- assign has_sizes = true -%}{%- endif -%}{%- endfor -%}
+      {%- endcase -%}
       <div class="wp-acc">
         {%- for block in section.blocks -%}
+          {%- assign acc_key = block.settings.heading | downcase -%}
+          {%- if has_sizes == false -%}{%- if acc_key contains 'size' -%}{%- continue -%}{%- endif -%}{%- endif -%}
           <details{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
-            {%- assign acc_key = block.settings.heading | downcase -%}
             {%- assign acc_icon = 'info' -%}
             {%- if acc_key contains 'size' or acc_key contains 'fit' -%}{%- assign acc_icon = 'ruler' -%}{%- elsif acc_key contains 'ship' or acc_key contains 'deliver' -%}{%- assign acc_icon = 'truck' -%}{%- endif -%}
             <summary><span class="wp-acc__icon">{% render 'wp-icon', name: acc_icon %}</span><span class="wp-acc__title">{{ block.settings.heading | escape }}</span></summary>
