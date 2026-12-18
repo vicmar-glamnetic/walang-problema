@@ -13,6 +13,11 @@ Context for Claude Code working in this repo. Read this before making any change
 - Footer payment line (`pay_fallback` in `sections/footer-group.json`, Dec 2026): "GCash · Maya · Credit card · QR Ph (BPI and other banks)". The FAQ page says the same. Keep both in step with what checkout offers.
 - In-store POS: Square (to be synced with Shopify).
 - Meta: Laura connected Shopify's Facebook & Instagram app (18 Dec 2026). Dataset "WALANG PROBLEMA pixel", ID 488280961876380, owned by the Walang Problema business. Catalog in sync. Sonicca confirmed in Events Manager (18 Dec 2026) that PageView, ViewContent, AddToCart and InitiateCheckout come through, with server (Conversions API) activity in Overview. Purchase not yet seen. The pixel is in the storefront's web pixel config; it does not show in the Admin API's `appInstallations` list. Sonicca runs the ads and checks events in Meta Events Manager.
+- SEO (Dec 2026):
+  - Google Search Console: Domain property `walangproblema.com`, verified 19 Dec 2026 in VJ's Google account through a DNS TXT record (`google-site-verification=Sn9B8...`) that Laura added at Bluehost. Keep that record and the `v=spf1` TXT record (email) in Bluehost: removing the first loses verification.
+  - The home page title and meta description, and the social sharing image (`walang-problema-share-1200x628`, a branded 1200x628 card), are set in Online Store > Preferences, not in the theme. `snippets/meta-tags.liquid` falls back to `Artboard-1-copy-4.jpg` only when that image is empty.
+  - Products and collections have SEO titles or descriptions in the admin. Page meta descriptions are the `global.description_tag` metafield.
+  - Every image needs alt text. In Liquid, set the alt in a variable first (`assign wp_alt = image.alt | default: ...`), then `image_tag: alt: wp_alt`. Writing `alt: image.alt | default: '...'` inside `image_tag` applies the default to the whole `<img>` tag and leaves no alt at all.
 
 ## Repo and sync
 - This repo is connected to the store through the Shopify GitHub app. `main` = the live theme.
@@ -92,5 +97,7 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Waiting on Laura: photos for 29 colors, a clean group photo without the round logo for the hero, an OK on "The Horny" cap on the homepage, and consent for the people in the social photos.
 - Checked on the storefront by Claude (Dec 2026): cart drawer with real products (desktop and mobile), search suggestions and results page, newsletter sign-up (creates a customer tagged `newsletter`). Checkout opens but cannot take payment until providers are set up.
 - The only inventory location, "Shop location", has no address. Fill it in (needed for the Square sync and shipping); Laura to confirm the street address.
-- Now that the domain is live: verify it in Google Search Console, submit `/sitemap.xml`, and watch the coverage report for 404s.
+- Search Console (verified 19 Dec 2026): submit `sitemap.xml`, request indexing for the home page, add Laura (walangproblemabrand@gmail.com) as Owner, and watch the Pages report for 404s from old WooCommerce URLs.
+- Take the empty "Home page" collection (`frontpage`) off the Online Store channel; it is in the sitemap with no products. The Admin API connector refuses unpublishing, so do it in the admin.
+- Delete the unpublished "WP preview - alt text fix" theme (the connector cannot delete themes).
 - Cutover done (17 Dec 2026): paid plan, DNS switch, redirects tested, test order. Still to do: import Woo orders after 16 Nov 2026.
