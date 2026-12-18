@@ -12,6 +12,7 @@ Context for Claude Code working in this repo. Read this before making any change
 - Payments: everything goes through Maya Checkout ("Credit/Debit Cards and e-Wallets"): cards, GCash, Maya, ShopeePay and QR Ph. BPI customers pay by scanning the QR Ph code in their bank app; there is no manual bank transfer. No cash on delivery.
 - Footer payment line (`pay_fallback` in `sections/footer-group.json`, Dec 2026): "GCash · Maya · Credit card · QR Ph (BPI and other banks)". The FAQ page says the same. Keep both in step with what checkout offers.
 - In-store POS: Square (to be synced with Shopify).
+- Meta: Laura connected Shopify's Facebook & Instagram app (18 Dec 2026). Dataset "WALANG PROBLEMA pixel", ID 488280961876380, owned by the Walang Problema business. Catalog in sync. The pixel is in the storefront's web pixel config; it does not show in the Admin API's `appInstallations` list. Sonnica runs the ads and checks events in Meta Events Manager.
 
 ## Repo and sync
 - This repo is connected to the store through the Shopify GitHub app. `main` = the live theme.
@@ -86,6 +87,7 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 ## Still open (as of Dec 2026)
 - Payments: Maya (GCash tested; card and QR Ph untested). Checkout shows the QR Ph logo, but confirm QR Ph is switched on in Maya Business Manager. Refunds from Shopify failed for test order #1318; refund in Maya or by hand.
 - Stock: the website sells CONVAN stock from Square. Until the Trunk sync is set up, stock is copied by hand (scripts outside the repo); staff take online orders off CONVAN in Square.
+- Meta Pixel: events not yet confirmed. Sonnica to check Test events (PageView, ViewContent, AddToCart, InitiateCheckout) and that events come in from both Browser and Server (Conversions API). Check the app's data sharing level is Maximum.
 - Photos for 20 drafts, 4 product reviews, missing blog images: waiting on Laura.
 - 9 of 10 blog posts have no featured image.
 - Waiting on Laura: photos for 29 colors, a clean group photo without the round logo for the hero, an OK on "The Horny" cap on the homepage, and consent for the people in the social photos.
