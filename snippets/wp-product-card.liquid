@@ -13,7 +13,8 @@
         <span class="wp-badge">New</span>
       {%- endif -%}
       {%- if product.featured_image -%}
-        {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 1280px) 280px, 50vw', alt: product.featured_image.alt | default: product.title }}
+        {%- assign wp_alt = product.featured_image.alt | default: product.title -%}
+        {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 1280px) 280px, 50vw', alt: wp_alt }}
       {%- else -%}
         {% render 'wp-product-art', handle: product.handle %}
       {%- endif -%}

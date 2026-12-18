@@ -7,7 +7,8 @@
     </div>
     <div class="wp-split__media">
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+        {%- assign wp_alt = section.settings.image.alt | default: section.settings.heading -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: wp_alt }}
       {%- else -%}
         {{ section.settings.placeholder | escape }}
       {%- endif -%}

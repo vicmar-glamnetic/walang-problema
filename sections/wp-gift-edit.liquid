@@ -71,13 +71,16 @@
       {%- endif -%}
       </div>
       {%- if hero_1 != blank -%}
+        {%- assign wp_alt_fallback = page.title | default: shop.name -%}
+        {%- assign wp_alt_1 = hero_1.alt | default: wp_alt_fallback -%}
+        {%- assign wp_alt_2 = hero_2.alt | default: wp_alt_fallback -%}
         <div class="wp-xmas__art">
           <div class="wp-gift__frame{% if hero_2 != blank %} wp-gift--pair{% endif %}">
             <span class="wp-gift__bauble wp-gift__bauble--l" aria-hidden="true"></span>
             <span class="wp-gift__bauble wp-gift__bauble--r" aria-hidden="true"></span>
             <span class="wp-gift__photos">
-              <span class="wp-gift__photo">{{ hero_1 | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 900', sizes: '(min-width: 900px) 300px, 45vw', alt: hero_1.alt }}</span>
-              {%- if hero_2 != blank -%}<span class="wp-gift__photo">{{ hero_2 | image_url: width: 900 | image_tag: loading: 'eager', widths: '400, 600, 900', sizes: '(min-width: 900px) 300px, 45vw', alt: hero_2.alt }}</span>{%- endif -%}
+              <span class="wp-gift__photo">{{ hero_1 | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 900', sizes: '(min-width: 900px) 300px, 45vw', alt: wp_alt_1 }}</span>
+              {%- if hero_2 != blank -%}<span class="wp-gift__photo">{{ hero_2 | image_url: width: 900 | image_tag: loading: 'eager', widths: '400, 600, 900', sizes: '(min-width: 900px) 300px, 45vw', alt: wp_alt_2 }}</span>{%- endif -%}
             </span>
             {%- if section.settings.image_label != blank -%}<p class="wp-gift__ribbon"><span>{{ section.settings.image_label | escape }}</span></p>{%- endif -%}
             {%- if section.settings.image_caption != blank -%}<p class="wp-gift__items">{{ section.settings.image_caption | escape }}</p>{%- endif -%}

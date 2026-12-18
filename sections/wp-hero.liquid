@@ -1,3 +1,5 @@
+{%- assign wp_alt_hero = section.settings.image.alt | default: section.settings.title | strip_newlines -%}
+{%- assign wp_alt_story = section.settings.image.alt | default: section.settings.image_caption | default: section.settings.title | strip_newlines -%}
 {%- if section.settings.variant == 'wide' -%}
 <section class="wp-s wp-wide" id="top" {{ section.shopify_attributes }}>
   {%- if section.settings.image != blank -%}
@@ -6,7 +8,7 @@
         {%- if section.settings.image_mobile != blank -%}
           <source media="(max-width: 640px)" srcset="{{ section.settings.image_mobile | image_url: width: 500 }} 500w, {{ section.settings.image_mobile | image_url: width: 800 }} 800w, {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
         {%- endif -%}
-        {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '100vw', alt: section.settings.image.alt | default: section.settings.title }}
+        {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '100vw', alt: wp_alt_hero }}
       </picture>
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="wp-wave" aria-hidden="true"><path d="M0 30 C240 0 480 60 720 30 C960 0 1200 60 1440 30 L1440 60 L0 60 Z" fill="#F4EBDD"></path></svg>
     </div>
@@ -57,7 +59,7 @@
         {%- endif -%}
         {%- if section.settings.sticker != blank -%}<span class="wp-sticker wp-hand">{{ section.settings.sticker | escape }}</span>{%- endif -%}
         <figure class="wp-polaroid">
-          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '400, 600, 900, 1200', sizes: '(min-width: 1000px) 640px, 90vw', alt: section.settings.image.alt | default: section.settings.image_caption }}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '400, 600, 900, 1200', sizes: '(min-width: 1000px) 640px, 90vw', alt: wp_alt_story }}
           {%- if section.settings.image_caption != blank -%}<figcaption class="wp-hand wp-polaroid__cap">{{ section.settings.image_caption | escape }}</figcaption>{%- endif -%}
         </figure>
       {%- elsif section.settings.variant == 'story' -%}

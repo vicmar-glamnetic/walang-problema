@@ -12,7 +12,8 @@
   <div class="wp-prose">
     {%- if article.image -%}
       <figure class="wp-polaroid wp-polaroid--article" style="max-width: {{ article.image.width | plus: 28 }}px">
-        {{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 900px) 720px, 90vw', alt: article.image.alt | default: article.title }}
+        {%- assign wp_alt = article.image.alt | default: article.title -%}
+        {{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 900px) 720px, 90vw', alt: wp_alt }}
       </figure>
     {%- endif -%}
     {{ article.content }}
