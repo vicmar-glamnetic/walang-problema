@@ -36,6 +36,8 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Product: `wp-product` (color swatch map, all photos in a swipeable strip, quick facts, accordions) and `wp-related`.
   - Below 900px the order is photo, title, price, color, size, buttons, quick facts, description, accordions. It is done with CSS `order` and `display: contents` on the form.
   - The returns quick fact only shows on clothing types, because of the returns policy.
+  - The "Size and fit" accordion (any heading containing "size") only shows on clothing types that have a Size option. One-size tops, shorts and pants, caps, hats, bags and pouches hide it (Dec 2026).
+  - Color names that are not in the swatch map show as a plain swatch: add new colors to `swatch_colors` at the top of `wp-product.liquid` (Silver, YellowGreen and Blue White added Dec 2026).
   - `wp-related` ("Complete the island look") shows four products mixed by `product.type`. Complementary products set in Search & Discovery come first.
 - Collection: `wp-collection` (filters collapse below 900px).
 - Search: `wp-search` (results page) and `wp-search-form` (the bar). The header icon opens a full-width panel with suggestions (products, collections, search terms) from `/search/suggest.json`. The results page lists products only.
@@ -62,11 +64,13 @@ Base theme is Horizon. All brand work lives in custom `wp-` files; leave Horizon
 - Reuse existing tokens and classes; do not introduce new colors or fonts.
 
 ## Catalog conventions
-- 82 products (51 active, 31 draft in Nov 2026), sizes XS to 3XL. Collections are tag-based smart collections. "Best sellers" = tag `best-seller`.
+- 83 products (52 active, 31 draft in Dec 2026), sizes XS to 3XL. Collections are tag-based smart collections. "Best sellers" = tag `best-seller`.
 - 20 draft products are waiting on photos from Laura. Do not publish them.
 - Filters (Size, Color) come from the Search & Discovery app.
 - Every product needs a product type. `wp-product` and `wp-related` use: T-shirts, Kids T-shirts, Tops, Shorts, Pants, Underwear, Caps, Hats, Bags, Beach Essentials, Accessories.
 - Link a photo to every color variant, or picking that color will not change the photo. 29 colors still have no photo (Nov 2026).
+- The product gallery is square and crops with `object-fit: cover`. Pad wide photos onto a white square (for example `sips -p 1400 1400 --padColor FFFFFF`) so the whole item shows, as done for Silk Top.
+- Silk Top (`silk-top`, SKUs `WTOP015-*`, ₱650 on web and POS, added 18 Dec 2026) is The Island Muse on the Christmas page. Colors use the POS names: Red, Beige, YellowGreen, Silver, Blue White. Navyblue, Black & White, Brown and White Brown are sold out in CONVAN and left off. The product photos are `silk-top-*.jpg`. The `island-muse-satin-*.jpg` files stay in Files because the Christmas page uses the red one. Description is a placeholder until Laura sends fabric and care details.
 - Tag `white-bg` turns a cream photo background white with a CSS filter (used on Animal Patched Cap). It does not edit the photo and does not work on real backgrounds such as wood.
 - Social: @walangproblemabrand on Instagram and Facebook.
 - 346 URL redirects from the old WooCommerce paths are in place: products, categories, pages and posts, plus product tags, blog tags, colors, sizes, authors and portfolio pages (Dec 2026). Don't change page, product or collection handles without adding a redirect.
