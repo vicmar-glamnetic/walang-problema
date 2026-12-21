@@ -13,7 +13,7 @@
     "main": {
       "type": "wp-contact",
       "blocks": {
-        "q1": { "type": "faq", "settings": { "question": "How long is delivery?", "answer": "We ship anywhere in the Philippines with J&T Express for a flat ₱190. Delivery takes 5 to 15 working days, depending on your address." } },
+        "q1": { "type": "faq", "settings": { "question": "How long is delivery?", "answer": "We ship anywhere in the Philippines with J&T Express for a flat ₱190, and free on orders from ₱2,200. Delivery takes 5 to 15 working days, depending on your address." } },
         "q2": { "type": "faq", "settings": { "question": "Can I return or exchange?", "answer": "Yes, within 7 days of receiving your item, as long as it is unworn, unused and in its original packaging. Underwear, swimwear and accessories cannot be returned. Email us to start a return." } },
         "q3": { "type": "faq", "settings": { "question": "Do you ship outside the Philippines?", "answer": "Not yet, but send us an email with your complete address and we will let you know the shipping cost to your country." } }
       },

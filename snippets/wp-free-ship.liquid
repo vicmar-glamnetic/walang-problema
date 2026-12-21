@@ -1,0 +1,32 @@
+{%- comment -%}
+  Free shipping progress in the cart drawer and cart page (rendered from cart-summary).
+  The amounts must match Shopify: automatic discount "Free shipping from ₱2,200"
+  and the J&T flat rate of ₱190. Change both places together.
+  Uses cart.total_price (after product discounts, before shipping), so the bar
+  never promises free shipping before checkout gives it.
+{%- endcomment -%}
+{%- liquid
+  assign wp_fs_min = 220000
+  assign wp_fs_total = cart.total_price
+  assign wp_fs_left = wp_fs_min | minus: wp_fs_total
+  assign wp_fs_pct = wp_fs_total | times: 100 | divided_by: wp_fs_min
+  if wp_fs_pct > 100
+    assign wp_fs_pct = 100
+  endif
+-%}
+<div class="wp-ship{% if wp_fs_left <= 0 %} wp-ship--done{% endif %}">
+  <span class="wp-ship__icon">{% render 'wp-icon', name: 'truck' %}</span>
+  <div class="wp-ship__body">
+    <p class="wp-ship__msg" role="status">
+      {%- if wp_fs_left > 0 -%}
+        Add <b>{{ wp_fs_left | money_without_trailing_zeros }}</b> more for <b>free shipping</b>
+      {%- else -%}
+        Yay, you've got <b>free shipping!</b>
+      {%- endif -%}
+    </p>
+    <span class="wp-ship__bar" aria-hidden="true"><span style="width: {{ wp_fs_pct }}%"></span></span>
+    {%- if wp_fs_left > 0 -%}
+      <small class="wp-ship__note">Free from ₱2,200. Below that, ₱190 flat via J&amp;T.</small>
+    {%- endif -%}
+  </div>
+</div>

@@ -1552,3 +1552,18 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 /* Announcement bar as a link */
 .wp-announce__link{color:inherit;text-decoration:underline;text-decoration-color:#F7C873;text-underline-offset:3px}
 .wp-announce__link:hover{color:#F7C873}
+/* Free shipping progress (cart drawer and cart page, snippets/wp-free-ship.liquid) */
+.wp-ship{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#F4EBDD;color:#1B2421;font-family:Inter,sans-serif}
+.wp-ship__icon{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F7C873;color:#0E4D4F}
+.wp-ship__icon svg{width:24px;height:24px}
+.wp-ship__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.wp-ship__msg{margin:0;font-size:14px;line-height:1.35}
+.wp-ship__msg b{font-weight:600;color:#0E4D4F}
+.wp-ship__bar{display:block;height:8px;border-radius:999px;background:#E2D5BF;overflow:hidden}
+.wp-ship__bar span{display:block;height:100%;border-radius:inherit;background:#2A8C8C;transition:width .4s ease}
+.wp-ship__note{font-size:12px;line-height:1.4;color:#5B6560}
+.wp-ship--done{background:#2A8C8C;color:#fff}
+.wp-ship--done .wp-ship__msg b{color:#F7C873}
+.wp-ship--done .wp-ship__bar{background:rgba(255,255,255,.3)}
+.wp-ship--done .wp-ship__bar span{background:#F7C873}
+@media(prefers-reduced-motion:reduce){.wp-ship__bar span{transition:none}}
