@@ -1,12 +1,12 @@
 {%- comment -%}
   Free shipping progress in the cart drawer and cart page (rendered from cart-summary).
-  The amounts must match Shopify: automatic discount "Free shipping from ₱2,200"
+  The amounts must match Shopify: automatic discount "Free shipping from ₱1,000"
   and the J&T flat rate of ₱190. Change both places together.
   Uses cart.total_price (after product discounts, before shipping), so the bar
   never promises free shipping before checkout gives it.
 {%- endcomment -%}
 {%- liquid
-  assign wp_fs_min = 220000
+  assign wp_fs_min = 100000
   assign wp_fs_total = cart.total_price
   assign wp_fs_left = wp_fs_min | minus: wp_fs_total
   assign wp_fs_pct = wp_fs_total | times: 100 | divided_by: wp_fs_min
@@ -26,7 +26,7 @@
     </p>
     <span class="wp-ship__bar" aria-hidden="true"><span style="width: {{ wp_fs_pct }}%"></span></span>
     {%- if wp_fs_left > 0 -%}
-      <small class="wp-ship__note">Free from ₱2,200. Below that, ₱190 flat via J&amp;T.</small>
+      <small class="wp-ship__note">Free from ₱1,000. Below that, ₱190 flat via J&amp;T.</small>
     {%- endif -%}
   </div>
 </div>
