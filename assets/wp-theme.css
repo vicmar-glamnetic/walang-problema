@@ -1567,3 +1567,35 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-ship--done .wp-ship__bar{background:rgba(255,255,255,.3)}
 .wp-ship--done .wp-ship__bar span{background:#F7C873}
 @media(prefers-reduced-motion:reduce){.wp-ship__bar span{transition:none}}
+
+/* The Island Collection: wp-gift-edit with the island look (sun, sea and bangka instead of lights and parol) */
+.wp-isle .wp-xmas__hero{background:linear-gradient(180deg,#F7C873 0%,#F4EBDD 78%);color:#1B2421}
+.wp-isle .wp-crumb a{color:inherit}
+.wp-isle .wp-xmas__in{padding-top:72px;padding-bottom:150px}
+.wp-isle .wp-xmas__kicker{color:#8A3416}
+.wp-isle .wp-xmas__title{color:#0E4D4F;text-shadow:none}
+.wp-isle .wp-xmas__chip{border-color:#0E4D4F;color:#0E4D4F}
+.wp-isle .wp-xmas__chip:hover{background:#0E4D4F;color:#fff}
+.wp-isle .wp-xmas__notice{background:rgba(255,255,255,.6)}
+.wp-isle .wp-xmas__notice svg{color:#0E4D4F}
+.wp-isle .wp-xmas__art .wp-gift__frame{box-shadow:0 24px 50px rgba(27,36,33,.2)}
+.wp-isle .wp-xmas__from{background:#C2522B;color:#fff;box-shadow:0 10px 22px rgba(27,36,33,.22),0 0 0 4px #fff inset,0 0 0 6px #C2522B inset}
+.wp-isle .wp-xmas__from span{color:#fff}
+.wp-isle__sun{position:absolute;z-index:0;left:50%;bottom:40px;width:300px;height:300px;margin-left:-190px;border-radius:50%;background:#C2522B;opacity:.22}
+.wp-isle__palm{width:320px;right:-50px;top:-50px;opacity:.16;transform:rotate(180deg)}
+.wp-isle__sea{position:absolute;z-index:0;left:0;bottom:0;width:100%;height:150px}
+.wp-isle__boat{position:absolute;z-index:1;left:43%;bottom:66px;width:130px;height:auto;animation:wpIsleBob 5s ease-in-out infinite}
+@keyframes wpIsleBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(6px) rotate(2deg)}}
+.wp-isle .wp-xmas__eyebrow--star::before{clip-path:none;border-radius:50%}
+.wp-isle .wp-xmas__step-num{background:#0E4D4F}
+.wp-isle .wp-gift__bauble{display:none}
+.wp-isle .wp-gift__frame::before{content:"";position:absolute;z-index:2;top:-11px;left:50%;width:96px;height:24px;margin-left:-48px;background:#F7C873;opacity:.85;transform:rotate(-2deg);border-radius:2px}
+.wp-isle .wp-gift__ribbon span{background:#0E4D4F;letter-spacing:.06em;border-radius:999px;box-shadow:0 0 0 3px #fff}
+@media(max-width:900px){
+.wp-isle .wp-xmas__in{padding-top:48px;padding-bottom:130px}
+.wp-isle__sea{height:110px}
+.wp-isle__boat{left:auto;right:24px;bottom:58px;width:92px}
+.wp-isle__sun{left:auto;right:-60px;top:40px;bottom:auto;width:220px;height:220px}
+.wp-isle__palm{width:200px}
+}
+@media(prefers-reduced-motion:reduce){.wp-isle__boat{animation:none}}

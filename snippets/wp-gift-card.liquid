@@ -1,5 +1,5 @@
 {%- comment -%}
-  One gift card on the Christmas gift edit. Accepts: block (an "offer" block of wp-gift-edit).
+  One gift card on the gift edit. Accepts: block (an "offer" block of wp-gift-edit), island (true for the island look).
 {%- endcomment -%}
 {%- liquid
   assign o = block.settings
@@ -115,11 +115,11 @@
 </article>
 {%- if is_set -%}
   {%- comment -%} Set builder: pick one item for each slot, both go to the cart together. The automatic discount sets the price. {%- endcomment -%}
-  <dialog class="wp-s wp-set" id="{{ set_id }}" aria-labelledby="{{ set_id }}-title" data-wp-set data-set-price="{{ o.price | escape }}">
+  <dialog class="wp-s wp-set{% if island %} wp-set--isle{% endif %}" id="{{ set_id }}" aria-labelledby="{{ set_id }}-title" data-wp-set data-set-price="{{ o.price | escape }}">
     <form class="wp-set__form" action="{{ routes.cart_add_url }}" method="post" data-wp-set-form>
       <div class="wp-set__top">
         <div>
-          <p class="wp-xmas__eyebrow">Christmas gift set</p>
+          <p class="wp-xmas__eyebrow">{% if island %}Island set{% else %}Christmas gift set{% endif %}</p>
           <h2 class="wp-hd wp-set__title" id="{{ set_id }}-title">{{ title | escape }}</h2>
         </div>
         <p class="wp-set__price">{{ o.price | escape }}</p>

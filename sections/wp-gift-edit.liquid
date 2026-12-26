@@ -1,10 +1,16 @@
 {%- comment -%}
-  Christmas Gift Edit landing page.
+  Gift edit landing page, used by the Christmas page and The Island Collection.
+  The "look" setting switches the decoration: christmas (lights, parol, baubles) or island (sun, sea, bangka).
   Blocks: "group" starts a new row of offers with its own heading; "offer" is one gift card.
   An offer with a product uses that product's link, price and photos. Without one it shows the
   typed price and "Coming soon", so the page can be built before the bundle products exist.
 {%- endcomment -%}
 {%- liquid
+  assign island = false
+  if section.settings.look == 'island'
+    assign island = true
+  endif
+  assign crumb = page.title | default: collection.title | default: section.settings.heading
   assign jump_count = 0
   for block in section.blocks
     if block.type == 'group' and block.settings.heading != blank
@@ -30,8 +36,14 @@
     endif
   endfor
 -%}
-<section class="wp-s wp-xmas" {{ section.shopify_attributes }}>
+<section class="wp-s wp-xmas{% if island %} wp-isle{% endif %}" {{ section.shopify_attributes }}>
   <div class="wp-xmas__hero">
+    {%- if island -%}
+    <span class="wp-isle__sun" aria-hidden="true"></span>
+    {% render 'wp-palm', class: 'wp-palm wp-isle__palm', color: '#0E4D4F' %}
+    <svg class="wp-isle__sea" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 15 480 85 720 50 C960 15 1200 85 1440 50 L1440 170 L0 170 Z" fill="#2A8C8C" opacity=".55"></path><path d="M0 90 C240 120 480 60 720 90 C960 120 1200 60 1440 90 L1440 170 L0 170 Z" fill="#2A8C8C"></path></svg>
+    {% render 'wp-boat', class: 'wp-isle__boat' %}
+    {%- else -%}
     <svg class="wp-xmas__lights" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 10 C180 70 360 70 540 20 C720 -10 900 70 1080 40 C1260 10 1350 40 1440 20" fill="none" stroke="#F4EBDD" stroke-opacity=".35" stroke-width="2"></path>
       {%- assign bulbs = '60,33,#F7C873|200,55,#C2522B|340,58,#F4EBDD|480,33,#F7C873|620,10,#C2522B|760,11,#F4EBDD|900,43,#F7C873|1040,46,#C2522B|1180,28,#F4EBDD|1320,28,#F7C873' | split: '|' -%}
@@ -48,12 +60,13 @@
       <path d="M70 104 C74 130 64 150 72 172" fill="none" stroke="#F4EBDD" stroke-width="4" stroke-linecap="round"></path>
     </svg>
     <span class="wp-xmas__sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    {%- endif -%}
     {%- assign hero_1 = section.settings.image_1 -%}
     {%- assign hero_2 = section.settings.image_2 -%}
-    {%- if hero_1 == blank -%}{% render 'wp-palm', class: 'wp-palm wp-palm--xmas', color: '#2A8C8C' %}{%- endif -%}
+    {%- if hero_1 == blank and island == false -%}{% render 'wp-palm', class: 'wp-palm wp-palm--xmas', color: '#2A8C8C' %}{%- endif -%}
     <div class="wp-xmas__in{% if hero_1 != blank %} wp-xmas__in--art{% endif %}">
       <div class="wp-xmas__copy">
-      <nav class="wp-crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {{ page.title | default: section.settings.heading | escape }}</nav>
+      <nav class="wp-crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {{ crumb | escape }}</nav>
       {%- if section.settings.kicker != blank -%}<p class="wp-hand wp-xmas__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
       <h1 class="wp-hd wp-xmas__title">{{ section.settings.heading | escape | newline_to_br }}</h1>
       {%- if section.settings.text != blank -%}<p class="wp-xmas__text">{{ section.settings.text | escape | newline_to_br }}</p>{%- endif -%}
@@ -71,7 +84,7 @@
       {%- endif -%}
       </div>
       {%- if hero_1 != blank -%}
-        {%- assign wp_alt_fallback = page.title | default: shop.name -%}
+        {%- assign wp_alt_fallback = crumb | default: shop.name -%}
         {%- assign wp_alt_1 = hero_1.alt | default: wp_alt_fallback -%}
         {%- assign wp_alt_2 = hero_2.alt | default: wp_alt_fallback -%}
         <div class="wp-xmas__art">
@@ -84,7 +97,7 @@
             </span>
             {%- if section.settings.image_label != blank -%}<p class="wp-gift__ribbon"><span>{{ section.settings.image_label | escape }}</span></p>{%- endif -%}
             {%- if section.settings.image_caption != blank -%}<p class="wp-gift__items">{{ section.settings.image_caption | escape }}</p>{%- endif -%}
-            {%- if from_price > 0 -%}<p class="wp-xmas__from"><span>Gifts from</span> <strong>{{ from_price | money_without_trailing_zeros }}</strong></p>{%- endif -%}
+            {%- if from_price > 0 -%}<p class="wp-xmas__from"><span>{% if island %}From{% else %}Gifts from{% endif %}</span> <strong>{{ from_price | money_without_trailing_zeros }}</strong></p>{%- endif -%}
           </div>
         </div>
       {%- endif -%}
@@ -122,7 +135,7 @@
     {%- capture loose -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
-        {% render 'wp-gift-card', block: block %}
+        {% render 'wp-gift-card', block: block, island: island %}
       {%- endfor -%}
     {%- endcapture -%}
     {%- if loose != blank -%}<div class="wp-xmas__group"><div class="wp-xmas__grid">{{ loose }}</div></div>{%- endif -%}
@@ -143,7 +156,7 @@
           <div class="wp-xmas__grid wp-xmas__grid--n{{ count | at_most: 3 }}">
             {%- for block in section.blocks offset: next -%}
               {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
-              {% render 'wp-gift-card', block: block %}
+              {% render 'wp-gift-card', block: block, island: island %}
             {%- endfor -%}
           </div>
         </div>
@@ -156,6 +169,7 @@
 {
   "name": "WP Christmas gift edit",
   "settings": [
+    { "type": "select", "id": "look", "label": "Look", "options": [{ "value": "christmas", "label": "Christmas" }, { "value": "island", "label": "Island" }], "default": "christmas" },
     { "type": "text", "id": "kicker", "label": "Handwritten line", "default": "Walang stress this Christmas" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Christmas Gift Collection" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we do the rest." },
