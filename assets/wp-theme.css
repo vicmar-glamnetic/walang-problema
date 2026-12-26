@@ -1621,3 +1621,11 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-header .wp-nav{gap:0 6px}
 .wp-header .wp-logo img{height:32px}
 }
+
+/* The lone set of a row (Mini & Me): photo and words centred in the panel, so no empty half on wide screens */
+@media(min-width:901px){
+.wp-isle .wp-xmas__grid--n1 .wp-gift{justify-content:center;gap:clamp(40px,5vw,80px);padding:40px}
+.wp-isle .wp-xmas__grid--n1 .wp-gift__frame{flex:0 1 660px}
+.wp-isle .wp-xmas__grid--n1 .wp-gift__info{flex:0 1 460px;min-width:320px}
+.wp-isle .wp-xmas__grid--n1 .wp-gift__title{font-size:clamp(36px,3.2vw,48px)}
+}
