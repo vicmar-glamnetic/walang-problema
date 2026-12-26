@@ -1,0 +1,272 @@
+{
+  "sections": {
+    "gifts": {
+      "type": "wp-gift-edit",
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "kicker": "The island collection · 01",
+            "heading": "Individual gifts",
+            "text": "One perfect thing, no overthinking"
+          }
+        },
+        "little_island": {
+          "type": "offer",
+          "settings": {
+            "title": "The Little Island Gift",
+            "items": "1 WP Patched Cap or 1 Animal Patched Cap",
+            "choices": "Pick the cap, then the patch and colour.",
+            "price": "₱650",
+            "badge": "",
+            "button_label": "WP Patched Cap",
+            "product": "walang-problema-patched-caps",
+            "product_2": "animal-patched-cap",
+            "button_2_label": "Animal Patched Cap",
+            "image_1": "shopify://shop_images/xmas-wp-patched-cap-green.jpg"
+          }
+        },
+        "hat_lover": {
+          "type": "offer",
+          "settings": {
+            "title": "The Hat Lover",
+            "items": "1 Washed Cotton Bucket Hat",
+            "choices": "Choose a colour. Eight to pick from.",
+            "price": "₱650",
+            "badge": "",
+            "button_label": "Choose your gift",
+            "product": "washed-cotton-hat",
+            "image_1": "shopify://shop_images/xmas-bucket-hat-yellow.jpg"
+          }
+        },
+        "island_muse": {
+          "type": "offer",
+          "settings": {
+            "title": "The Island Muse",
+            "items": "1 Regular Silk Top",
+            "choices": "Choose a colourway. Each one has its own photo.",
+            "price": "₱650",
+            "badge": "",
+            "button_label": "Choose your gift",
+            "product": "silk-top",
+            "image_1": "shopify://shop_images/island-muse-satin-red.jpg"
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "kicker": "The island collection · 02",
+            "heading": "Gift sets",
+            "text": "Two gifts, one happy island soul"
+          }
+        },
+        "island_duo": {
+          "type": "offer",
+          "settings": {
+            "title": "The Island Duo",
+            "items": "1 T-shirt + 1 cap",
+            "choices": "Tee: Kayak, Haynako, Palm Tree or Walang Prob-Lama.\nCap: WP Patched or Animal Patched.",
+            "price": "₱1,399",
+            "badge": "",
+            "button_label": "Build your set",
+            "slot_1_label": "Choose your tee",
+            "slot_1_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "slot_2_label": "Choose your cap",
+            "slot_2_products": [
+              "walang-problema-patched-caps",
+              "animal-patched-cap"
+            ],
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
+            "image_2": "shopify://shop_images/xmas-hornbill-cap.jpg"
+          }
+        },
+        "everyday_island": {
+          "type": "offer",
+          "settings": {
+            "title": "The Everyday Island Set",
+            "items": "1 T-shirt + 1 string bag",
+            "choices": "Tee: Kayak, Haynako, Palm Tree or Walang Prob-Lama.\nBag: BW Palm Trees, Tricycle, Turtle or Walang Problema.",
+            "price": "₱1,249",
+            "badge": "",
+            "button_label": "Build your set",
+            "slot_1_label": "Choose your tee",
+            "slot_1_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "slot_2_label": "Choose your string bag",
+            "slot_2_products": [
+              "bw-palm-trees-string-bag",
+              "tricycle-string-bag",
+              "turtle-string-bag",
+              "walang-problema-string-bag"
+            ],
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-tee-back-green.jpg",
+            "image_2": "shopify://shop_images/xmas-bw-palm-trees-string-bag.jpg"
+          }
+        },
+        "island_essentials": {
+          "type": "offer",
+          "settings": {
+            "title": "The Island Essentials",
+            "items": "1 Washed Cotton Bucket Hat + 1 pair of Magic Sarap Boxers",
+            "choices": "Choose the hat colour, then the boxer colour and size.",
+            "price": "₱899",
+            "badge": "",
+            "button_label": "Build your set",
+            "slot_1_label": "Choose your bucket hat",
+            "slot_1_products": [
+              "washed-cotton-hat"
+            ],
+            "slot_2_label": "Choose your boxers",
+            "slot_2_products": [
+              "magic-sarap-boxers"
+            ],
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-bucket-hat-orange.jpg",
+            "image_2": "shopify://shop_images/xmas-magic-sarap-boxers.jpg"
+          }
+        },
+        "g3": {
+          "type": "group",
+          "settings": {
+            "kicker": "The island collection · 03",
+            "heading": "Gift sets for two",
+            "text": "One for them, one for you. We won't tell."
+          }
+        },
+        "tee_duo": {
+          "type": "offer",
+          "settings": {
+            "title": "The Island Tee Duo",
+            "items": "Any two eligible tees",
+            "choices": "Kayak, Haynako, Palm Tree or Walang Prob-Lama. Each tee gets its own design and size.",
+            "price": "₱1,599",
+            "badge": "",
+            "button_label": "Build your set",
+            "slot_1_label": "Choose the first tee",
+            "slot_1_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "slot_2_label": "Choose the second tee",
+            "slot_2_products": [
+              "kayak-t-shirt",
+              "haynako-t-shirt",
+              "palm-tree-t-shirt",
+              "walang-prob-lama-t-shirt"
+            ],
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
+            "image_2": "shopify://shop_images/xmas-haynako-tee-navy.jpg"
+          }
+        },
+        "besties": {
+          "type": "offer",
+          "settings": {
+            "title": "The Island Besties Set",
+            "items": "Any two eligible caps",
+            "choices": "WP Patched or Animal Patched, any mix. The same cap twice is fine.",
+            "price": "₱1,199",
+            "badge": "",
+            "button_label": "Build your set",
+            "slot_1_label": "Choose the first cap",
+            "slot_1_products": [
+              "walang-problema-patched-caps",
+              "animal-patched-cap"
+            ],
+            "slot_2_label": "Choose the second cap",
+            "slot_2_products": [
+              "walang-problema-patched-caps",
+              "animal-patched-cap"
+            ],
+            "match_slots": false,
+            "image_1": "shopify://shop_images/xmas-wp-patched-cap-green.jpg",
+            "image_2": "shopify://shop_images/xmas-wp-patched-cap-pink.jpg"
+          }
+        },
+        "g4": {
+          "type": "group",
+          "settings": {
+            "kicker": "New · The island collection · 04",
+            "heading": "Mini & Me",
+            "text": "Matching tees for the big one and the little one"
+          }
+        },
+        "mini_me": {
+          "type": "offer",
+          "settings": {
+            "title": "Mini & Me Tee Set",
+            "items": "1 adult tee + 1 kids' tee",
+            "choices": "Pick your matching print: Palm Tree, Long Logo, Turtle or No Drama. Then a size for each.",
+            "price": "₱1,399",
+            "badge": "New",
+            "button_label": "Build your set",
+            "slot_1_label": "Choose the print and adult size",
+            "slot_1_products": [
+              "palm-tree-t-shirt",
+              "long-logo-t-shirt",
+              "turtle-t-shirt",
+              "no-drama-t-shirt-2"
+            ],
+            "slot_2_label": "Choose the kids' size",
+            "slot_2_products": [
+              "palm-tree-t-shirt-kids",
+              "long-logo-t-shirt-kids",
+              "turtle-t-shirt-kids",
+              "no-drama-t-shirt-kids"
+            ],
+            "match_slots": true,
+            "image_1": "shopify://shop_images/xmas-mini-me-adult.jpg",
+            "image_2": "shopify://shop_images/xmas-mini-me-kids.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "little_island",
+        "hat_lover",
+        "island_muse",
+        "g2",
+        "island_duo",
+        "everyday_island",
+        "island_essentials",
+        "g3",
+        "tee_duo",
+        "besties",
+        "g4",
+        "mini_me"
+      ],
+      "settings": {
+        "look": "island",
+        "kicker": "Walang stress, all island",
+        "heading": "The Island Collection",
+        "text": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we do the rest.",
+        "notice": "J&T Standard Delivery takes 5 to 15 business days, anywhere in the Philippines.",
+        "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
+        "image_2": "shopify://shop_images/xmas-hornbill-cap.jpg",
+        "image_label": "The Island Duo",
+        "image_caption": "1 T-shirt + 1 cap"
+      }
+    },
+    "newsletter": {
+      "type": "wp-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "gifts",
+    "newsletter"
+  ]
+}
