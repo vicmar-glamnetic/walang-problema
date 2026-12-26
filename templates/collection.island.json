@@ -7,14 +7,14 @@
           "type": "group",
           "settings": {
             "kicker": "The island collection · 01",
-            "heading": "Individual gifts",
+            "heading": "Island favourites",
             "text": "One perfect thing, no overthinking"
           }
         },
         "little_island": {
           "type": "offer",
           "settings": {
-            "title": "The Little Island Gift",
+            "title": "The Cap Lover",
             "items": "1 WP Patched Cap or 1 Animal Patched Cap",
             "choices": "Pick the cap, then the patch and colour.",
             "price": "₱650",
@@ -34,7 +34,7 @@
             "choices": "Choose a colour. Eight to pick from.",
             "price": "₱650",
             "badge": "",
-            "button_label": "Choose your gift",
+            "button_label": "Choose yours",
             "product": "washed-cotton-hat",
             "image_1": "shopify://shop_images/xmas-bucket-hat-yellow.jpg"
           }
@@ -47,7 +47,7 @@
             "choices": "Choose a colourway. Each one has its own photo.",
             "price": "₱650",
             "badge": "",
-            "button_label": "Choose your gift",
+            "button_label": "Choose yours",
             "product": "silk-top",
             "image_1": "shopify://shop_images/island-muse-satin-red.jpg"
           }
@@ -56,8 +56,8 @@
           "type": "group",
           "settings": {
             "kicker": "The island collection · 02",
-            "heading": "Gift sets",
-            "text": "Two gifts, one happy island soul"
+            "heading": "Island sets",
+            "text": "Two finds, one happy island soul"
           }
         },
         "island_duo": {
@@ -140,7 +140,7 @@
           "type": "group",
           "settings": {
             "kicker": "The island collection · 03",
-            "heading": "Gift sets for two",
+            "heading": "Sets for two",
             "text": "One for them, one for you. We won't tell."
           }
         },
@@ -252,12 +252,14 @@
         "look": "island",
         "kicker": "Walang stress, all island",
         "heading": "The Island Collection",
-        "text": "A few island favourites and gift sets, already picked for you. Choose the designs and sizes, we do the rest.",
+        "text": "A few island favourites and easy sets, already picked for you. Choose the designs and sizes, we do the rest.",
         "notice": "J&T Standard Delivery takes 5 to 15 business days, anywhere in the Philippines.",
         "image_1": "shopify://shop_images/xmas-palm-tree-tee-pineapple.jpg",
         "image_2": "shopify://shop_images/xmas-hornbill-cap.jpg",
         "image_label": "The Island Duo",
-        "image_caption": "1 T-shirt + 1 cap"
+        "image_caption": "1 T-shirt + 1 cap",
+        "step_1": "Pick a favourite",
+        "step_1_text": "One island piece or a set of two."
       }
     },
     "newsletter": {

@@ -105,7 +105,7 @@
         {%- endfor -%}
       </div>
     {%- elsif ready -%}
-      <a href="{{ prod.url }}" class="wp-btn wp-btn--primary wp-gift__btn">{{ o.button_label | default: 'Choose your gift' | escape }}</a>
+      <a href="{{ prod.url }}" class="wp-btn wp-btn--primary wp-gift__btn">{{ o.button_label | default: 'Choose yours' | escape }}</a>
     {%- elsif prod != blank -%}
       <span class="wp-btn wp-btn--ghost wp-gift__btn" aria-disabled="true">{{ 'products.product.sold_out' | t }}</span>
     {%- else -%}
@@ -135,10 +135,10 @@
           {%- for n in (1..2) -%}
             {%- liquid
               if n == 1
-                assign slot_label = o.slot_1_label | default: 'First gift'
+                assign slot_label = o.slot_1_label | default: 'First item'
                 assign slot_products = o.slot_1_products
               else
-                assign slot_label = o.slot_2_label | default: 'Second gift'
+                assign slot_label = o.slot_2_label | default: 'Second item'
                 assign slot_products = o.slot_2_products
               endif
             -%}
@@ -147,7 +147,7 @@
               <div class="wp-set__opts" data-wp-set-opts></div>
               <input type="hidden" name="items[{{ forloop.index0 }}][id]" value="" data-wp-set-id>
               <input type="hidden" name="items[{{ forloop.index0 }}][quantity]" value="1">
-              <input type="hidden" name="items[{{ forloop.index0 }}][properties][Gift set]" value="{{ title | escape }}">
+              <input type="hidden" name="items[{{ forloop.index0 }}][properties][{% if island %}Set{% else %}Gift set{% endif %}]" value="{{ title | escape }}">
               <script type="application/json" data-wp-set-data>
                 [
                 {%- for p in slot_products -%}

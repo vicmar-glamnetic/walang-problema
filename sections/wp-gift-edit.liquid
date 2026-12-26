@@ -7,8 +7,10 @@
 {%- endcomment -%}
 {%- liquid
   assign island = false
+  assign anchor = 'gift'
   if section.settings.look == 'island'
     assign island = true
+    assign anchor = 'island'
   endif
   assign crumb = page.title | default: collection.title | default: section.settings.heading
   assign jump_count = 0
@@ -71,10 +73,10 @@
       <h1 class="wp-hd wp-xmas__title">{{ section.settings.heading | escape | newline_to_br }}</h1>
       {%- if section.settings.text != blank -%}<p class="wp-xmas__text">{{ section.settings.text | escape | newline_to_br }}</p>{%- endif -%}
       {%- if jump_count > 1 -%}
-        <nav class="wp-xmas__jump" aria-label="Gift types">
+        <nav class="wp-xmas__jump" aria-label="Jump to">
           {%- for block in section.blocks -%}
             {%- if block.type == 'group' and block.settings.heading != blank -%}
-              <a href="#gift-{{ block.settings.heading | handleize }}" class="wp-xmas__chip">{{ block.settings.heading | escape }}</a>
+              <a href="#{{ anchor }}-{{ block.settings.heading | handleize }}" class="wp-xmas__chip">{{ block.settings.heading | escape }}</a>
             {%- endif -%}
           {%- endfor -%}
         </nav>
@@ -142,7 +144,7 @@
     {%- for group in section.blocks -%}
       {%- if group.type == 'group' -%}
         {%- assign next = forloop.index -%}
-        <div class="wp-xmas__group" id="gift-{{ group.settings.heading | handleize }}" {{ group.shopify_attributes }}>
+        <div class="wp-xmas__group" id="{{ anchor }}-{{ group.settings.heading | handleize }}" {{ group.shopify_attributes }}>
           <div class="wp-xmas__head">
             {%- if group.settings.kicker != blank -%}<p class="wp-xmas__eyebrow wp-xmas__eyebrow--star">{{ group.settings.kicker | escape }}</p>{%- endif -%}
             <h2 class="wp-hd wp-xmas__h2">{{ group.settings.heading | escape }}</h2>
