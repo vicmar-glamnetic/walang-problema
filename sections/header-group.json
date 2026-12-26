@@ -14,8 +14,8 @@
     "announcement": {
       "type": "wp-announcement",
       "settings": {
-        "text": "The Christmas Gift Collection is here! Gifts from ₱650 · Free shipping from ₱1,000",
-        "link": "shopify://pages/christmas"
+        "text": "The Island Collection is here! Gifts from ₱650 · Free shipping from ₱1,000",
+        "link": "shopify://collections/island-collection"
       }
     },
     "header": {
