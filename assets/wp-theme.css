@@ -1599,3 +1599,25 @@ body:has(#cart-drawer) .page-wrapper{transition:none}
 .wp-isle__palm{width:200px}
 }
 @media(prefers-reduced-motion:reduce){.wp-isle__boat{animation:none}}
+
+/* Header stays on one line between the mobile header (900px) and wide desktop */
+@media(min-width:901px) and (max-width:1300px){
+.wp-header__in{flex-wrap:nowrap;column-gap:14px}
+.wp-header .wp-nav{flex-wrap:nowrap;gap:0 14px;white-space:nowrap}
+.wp-header .wp-logo{flex:none}
+}
+@media(min-width:901px) and (max-width:1170px){
+.wp-header__in{column-gap:10px}
+.wp-header .wp-nav{gap:0 11px;font-size:14px}
+.wp-header .wp-logo img{height:40px}
+}
+@media(min-width:901px) and (max-width:1050px){
+.wp-header .wp-nav{gap:0 9px;font-size:13px}
+.wp-header .wp-logo img{height:36px}
+.wp-header .wp-icons{gap:0}
+}
+@media(min-width:901px) and (max-width:965px){
+.wp-header__in{padding-left:16px;padding-right:16px}
+.wp-header .wp-nav{gap:0 6px}
+.wp-header .wp-logo img{height:32px}
+}
