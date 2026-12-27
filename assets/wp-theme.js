@@ -634,7 +634,8 @@
     // A color with no photos shows them all.
     function filterPhotos(color) {
       var own = thumbList.filter(function (t) { return t.wpColors && t.wpColors.indexOf(color) > -1; });
-      thumbList.forEach(function (t) { t.hidden = colorPicked && own.length > 0 && own.indexOf(t) < 0; });
+      // One photo only: the main photo already shows it, so its thumbnail would just repeat it
+      thumbList.forEach(function (t) { t.hidden = colorPicked && own.length > 0 && (own.length === 1 || own.indexOf(t) < 0); });
       return own;
     }
     function showPhoto(src) {
